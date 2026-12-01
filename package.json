@@ -120,7 +120,7 @@
     "concurrently": "^10.0.7",
     "cross-env": "^7.0.3",
     "mermaid": "^12.3.0",
-    "oxfmt": "^0.66.0",
+    "oxfmt": "^0.80.0",
     "oxlint": "^1.80.0",
     "prisma": "^7.10.1",
     "puppeteer": "^25.17.0",
