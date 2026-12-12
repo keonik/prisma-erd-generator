@@ -17,7 +17,8 @@
   "bin": "./dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "fonts"
   ],
   "engines": {
     "node": ">=20"
@@ -115,11 +116,13 @@
     "@changesets/cli": "^3.0.3",
     "@hpcc-js/wasm-graphviz": "^1.30.0",
     "@mermaid-js/mermaid-cli": "^11.16.0",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22",
     "all-contributors-cli": "^6.26.1",
     "concurrently": "^10.0.7",
     "cross-env": "^7.0.3",
     "mermaid": "^12.4.0",
+    "mermaid-v13": "npm:mermaid@13.0.0-beta.6",
     "oxfmt": "^0.66.0",
     "oxlint": "^1.80.0",
     "prisma": "^7.10.1",
@@ -136,13 +139,21 @@
   "peerDependencies": {
     "@prisma/client": "^5.0.0 || ^6.0.0 || ^7.0.0",
     "@mermaid-js/mermaid-cli": "^11.0.0",
-    "@hpcc-js/wasm-graphviz": "^1.0.0"
+    "@hpcc-js/wasm-graphviz": "^1.0.0",
+    "mermaid": "^13.0.0-beta.6",
+    "@resvg/resvg-js": "^2.6.2"
   },
   "peerDependenciesMeta": {
     "@mermaid-js/mermaid-cli": {
       "optional": true
     },
     "@hpcc-js/wasm-graphviz": {
+      "optional": true
+    },
+    "mermaid": {
+      "optional": true
+    },
+    "@resvg/resvg-js": {
       "optional": true
     }
   },

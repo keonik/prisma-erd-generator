@@ -5,6 +5,8 @@ export default defineConfig({
     splitting: false,
     clean: true,
     dts: true,
+    // `__dirname` locates the bundled fonts; shims define it in the esm build
+    shims: true,
     format: ['cjs', 'esm', 'iife'],
     outExtension({ format }) {
         return {

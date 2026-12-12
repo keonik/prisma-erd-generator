@@ -1,6 +1,6 @@
 export interface PrismaERDConfig {
     theme?: string
-    /** which diagram renderer to use: 'mermaid' (default) or 'graphviz' */
+    /** which diagram renderer to use: 'mermaid' (default), 'graphviz' or 'mermaid-v13' */
     renderer?: string
     mmdcPath?: string
     tableOnly?: string

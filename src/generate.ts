@@ -17,6 +17,7 @@ import type {
 import type { MermaidConfig } from 'mermaid'
 import type { DiagramRenderer, RenderContext } from '@/types/renderer'
 import { graphvizRenderer } from './renderers/graphviz'
+import { writeMermaidV13 } from './renderers/mermaid-v13'
 
 dotenv.config() // Load the environment variables
 
@@ -780,6 +781,19 @@ const mermaidRenderer: DiagramRenderer = {
 }
 
 /**
+ * Mermaid syntax and notation, drawn by mermaid v13's DOM-free engine instead
+ * of a browser. Shares `renderDml` with the mermaid renderer, so the diagram
+ * source is identical; only the engine that lays it out differs.
+ */
+const mermaidV13Renderer: DiagramRenderer = {
+    name: 'mermaid-v13',
+    extensions: ['.md', '.mmd', '.svg', '.png'],
+    sourceExtension: '.mmd',
+    source: renderDml,
+    write: (mermaid, ctx) => writeMermaidV13(mermaid, ctx),
+}
+
+/**
  * Every renderer the `renderer` generator option accepts.
  *
  * To add one: write a module under `src/renderers/` exporting a
@@ -790,4 +804,5 @@ const mermaidRenderer: DiagramRenderer = {
 const renderers: Record<string, DiagramRenderer> = {
     mermaid: mermaidRenderer,
     graphviz: graphvizRenderer,
+    'mermaid-v13': mermaidV13Renderer,
 }
