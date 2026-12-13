@@ -94,6 +94,7 @@ generator erd {
 | `mermaid` (default) | `svg` `png` `pdf` `md` `mmd` | `@mermaid-js/mermaid-cli` for images (~470 MB, bundles Chromium) | crow's-foot ER notation |
 | `graphviz` | `svg` `dot` | `@hpcc-js/wasm-graphviz` (~2 MB, no browser) | plainer diagram, no ER notation |
 | `mermaid-v13` | `svg` `png` `md` `mmd` | `mermaid@v13-beta` (~35 MB) and, for `png`, `@resvg/resvg-js` (~3 MB). No browser | crow's-foot ER notation, beta engine, no `pdf` |
+| `diagrid` | `svg` `png` `excalidraw` `md` `mmd` | the [`diagrid`](https://github.com/keonik/diagrid) binary (~3 MB, nothing from npm). No browser, no Node engine | crow's-foot ER notation, its own layout, no `pdf` |
 
 `graphviz` exists for anyone who wants an image without a browser. Mermaid lays out with `getBBox()`, which needs a real DOM — that is why the mermaid CLI ships Chromium. Graphviz does its own layout in WebAssembly, so it works the same in a slim container or a CI job with nothing installed:
 
@@ -128,6 +129,27 @@ On the 148-entity cal.com schema the generator reports about 0.23 s for the SVG 
 - **One `mermaid` per install.** Mermaid 12 needs a browser, so the generator refuses it and tells you how to install 13. `@mermaid-js/mermaid-cli` uses its own copy, so both can live in one project; check `npm ls mermaid` if the generator reports an old version.
 - **SVG is flattened.** v13 styles its SVG with CSS variables, which browsers resolve and librsvg, Inkscape and ImageMagick do not. The generator resolves them into plain attributes, so the SVG looks the same in a browser and renders everywhere else.
 - **PNG** is drawn by resvg at 2x, scaled down so a very large diagram stays under about 50 megapixels, on the diagram's own background colour (so `dark` is dark, not white-on-white). Text uses two bundled fonts, Arimo and Noto Emoji (about 2.5 MB, SIL OFL), not your system fonts; scanning system fonts is what makes resvg take tens of seconds on a large diagram. A custom `fontFamily` in `mermaidConfig` therefore applies to SVG but not PNG.
+
+#### `diagrid`
+
+The same Mermaid diagram text, drawn by [diagrid](https://github.com/keonik/diagrid): one ~3 MB native binary with its own layout, edge routing and PNG encoder. Nothing is installed through npm and there is no browser or Node engine. Download a build from the [releases](https://github.com/keonik/diagrid/releases) (Linux, macOS, Windows) and put it on your `PATH`:
+
+```prisma
+generator erd {
+  provider    = "prisma-erd-generator"
+  output      = "../ERD.svg"
+  renderer    = "diagrid"
+  theme       = "forest"
+  # diagridPath = "/path/to/diagrid"   # if it is not on PATH (DIAGRID_PATH works too)
+  # diagridFast = "true"               # quicker layout for very large schemas
+}
+```
+
+On the 8 real schemas in diagrid's benchmark, SVG takes 8 to 135 ms and 3 to 5 MB of memory, against 0.7 to 2.3 s and 650 MB to 1 GB for `mermaid`. It writes `excalidraw` too, and every SVG carries its own layout so you can move a table by hand and feed it back.
+
+- **Its own layout.** Boxes and routes are not the same as Mermaid's, so a diagram will not match one drawn by `mermaid` or `mermaid-v13`.
+- **Fewer knobs.** `theme` (`default`, `forest`, `dark`, `neutral`) and every diagram option carry over. `mermaidConfig`, `puppeteerConfig` and `mmdcPath` do not apply.
+- **No PDF.** Use `mermaid` for that.
 
 Every other option — `tableOnly`, `ignoreEnums`, `ignoreViews`, `ignorePattern`, `usePrismaNames`, `showIndexes`, `includeComments`, `sortFields`, `disableEmoji` — works the same on both.
 
