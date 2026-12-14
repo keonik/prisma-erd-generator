@@ -20,9 +20,4 @@ Agent memory for this repo: short, interlinked pages that future sessions read b
 
 ## Conventions
 
-- One page per thing: a decision, a recurring problem or a subsystem. Link related pages.
-- Cite sources (issues, PRs, docs); don't copy them. If a fact lives in `README.md`, `RELEASING.md` or a workflow comment, link to it.
-- Date every claim and cite `keonik/prisma-erd-generator@<sha>` for claims about code. Never write a bare "currently".
-- When something changes, add a new dated claim and mark the old one _superseded_. Leave the old text as written.
-- Public repo: nothing personal or host-specific.
-- A PR that only touches `wiki/` needs the `skip-changeset` label (see [release flow](decision-release-flow.md)).
+Pages follow the `wiki` skill (keonik/skills). Cite code as `keonik/prisma-erd-generator@<sha>`. A PR that only touches `wiki/` needs the `skip-changeset` label (see [release flow](decision-release-flow.md)).

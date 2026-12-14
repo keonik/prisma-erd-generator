@@ -1,3 +1,10 @@
+---
+type: decision
+summary: Since 3.0 the mermaid CLI and Chromium are optional peers; text output needs no browser.
+status: active
+date: 2026-12-14
+---
+
 # Decision: the browser is optional
 
 Rendering an image shells out to the mermaid CLI (`mmdc`), which drives a headless Chromium through puppeteer. That stack caused more issues than anything else (see [install and platform failures](problem-install-and-platform.md)).

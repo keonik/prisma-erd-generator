@@ -1,3 +1,10 @@
+---
+type: problem
+summary: "Chromium, Windows paths, package managers and silent failures: the largest cluster of issues, grouped by cause."
+status: active
+date: 2026-12-14
+---
+
 # Recurring problem: install and platform failures
 
 Most issues ever opened here are about getting an image out at all, not about the diagram. Grouped from the issue history on 2026-12-14:

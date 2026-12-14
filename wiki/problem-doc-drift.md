@@ -1,3 +1,10 @@
+---
+type: problem
+summary: Where the docs disagreed with the code or history on 2026-12-14.
+status: active
+date: 2026-12-14
+---
+
 # Recurring problem: doc drift
 
 Found 2026-12-14 at `keonik/prisma-erd-generator@725fc9d`. Fix one when you touch it, then strike it here with a dated note.

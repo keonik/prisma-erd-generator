@@ -1,3 +1,10 @@
+---
+type: decision
+summary: Releases go through changesets with OIDC publishing; docs-only PRs take the skip-changeset label, never an empty changeset.
+status: active
+date: 2026-12-14
+---
+
 # Decision: releases go through changesets
 
 `RELEASING.md` holds the procedure. This page keeps the history behind it, as of 2026-12-14.

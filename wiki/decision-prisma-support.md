@@ -1,3 +1,10 @@
+---
+type: decision
+summary: Prisma 5 to 7 are supported and tested at each major's floor; Prisma 8 is blocked on its missing generate command.
+status: active
+date: 2026-12-14
+---
+
 # Decision: supported Prisma versions
 
 As of `keonik/prisma-erd-generator@725fc9d` (2026-12-14), the `@prisma/client` peer range is `^5.0.0 || ^6.0.0 || ^7.0.0`. CI tests 5.22.0, 6.15.0, 7.0.0 and 7.10.0, each on Ubuntu, Windows and macOS with Node 20 and 22 (`.github/workflows/ci.yml`, job `smoke-test`). The floors of each major plus the newest stable are tested, not every minor.

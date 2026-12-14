@@ -1,3 +1,10 @@
+---
+type: problem
+summary: "@map, @@map and unusual names have produced wrong or invalid diagrams more than once."
+status: active
+date: 2026-12-14
+---
+
 # Recurring problem: name mapping
 
 The diagram uses database names (`@map`, `@@map`) by default, and names with spaces, dots or special characters are not valid mermaid identifiers. This area has regressed more than once.
