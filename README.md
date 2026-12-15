@@ -93,6 +93,7 @@ generator erd {
 | --- | --- | --- | --- |
 | `mermaid` (default) | `svg` `png` `pdf` `md` `mmd` | `@mermaid-js/mermaid-cli` for images (~470 MB, bundles Chromium) | crow's-foot ER notation |
 | `graphviz` | `svg` `dot` | `@hpcc-js/wasm-graphviz` (~2 MB, no browser) | plainer diagram, no ER notation |
+| `mermaid-v13` | `svg` `png` `md` `mmd` | `mermaid@v13-beta` (~35 MB) and, for `png`, `@resvg/resvg-js` (~3 MB). No browser | crow's-foot ER notation, beta engine, no `pdf` |
 
 `graphviz` exists for anyone who wants an image without a browser. Mermaid lays out with `getBBox()`, which needs a real DOM — that is why the mermaid CLI ships Chromium. Graphviz does its own layout in WebAssembly, so it works the same in a slim container or a CI job with nothing installed:
 
@@ -101,6 +102,32 @@ npm i -D @hpcc-js/wasm-graphviz
 ```
 
 The trade is that Graphviz has no crow's-foot notation, so cardinality shows up in the arrowheads and the relation label rather than in ER symbols. `mermaidConfig` and `puppeteerConfig` do not apply to it. Raster output stays mermaid-only, since rasterising would mean bringing back the browser this renderer exists to avoid.
+
+#### `mermaid-v13`
+
+Mermaid's own layout and crow's-foot notation without a browser. Mermaid v13 ships a DOM-free engine with its own font metrics, so it lays out in plain Node. Install it where the generator can resolve it:
+
+```bash
+npm i -D mermaid@v13-beta --save-exact
+npm i -D @resvg/resvg-js   # only for png output
+```
+
+```prisma
+generator erd {
+  provider = "prisma-erd-generator"
+  output   = "../ERD.png"
+  renderer = "mermaid-v13"
+  theme    = "forest"
+}
+```
+
+On the 148-entity cal.com schema the generator reports about 0.23 s for the SVG and 1.4 s for the PNG, with no Chromium download. `theme`, `mermaidConfig` (including `themeVariables` and `er.layoutDirection`) and every diagram option carry over; `puppeteerConfig` and `mmdcPath` do not apply. Config keys v13 does not know are ignored without an error, so a v12-only setting can silently do nothing.
+
+- **Beta.** v13 is published under the `v13-beta` npm tag and its API can change between builds, so pin an exact version. Its layout is similar to v12's but not identical, so a diagram will not match one drawn by `mermaid`.
+- **No PDF.** Use `mermaid` for that.
+- **One `mermaid` per install.** Mermaid 12 needs a browser, so the generator refuses it and tells you how to install 13. `@mermaid-js/mermaid-cli` uses its own copy, so both can live in one project; check `npm ls mermaid` if the generator reports an old version.
+- **SVG is flattened.** v13 styles its SVG with CSS variables, which browsers resolve and librsvg, Inkscape and ImageMagick do not. The generator resolves them into plain attributes, so the SVG looks the same in a browser and renders everywhere else.
+- **PNG** is drawn by resvg at 2x, scaled down so a very large diagram stays under about 50 megapixels, on the diagram's own background colour (so `dark` is dark, not white-on-white). Text uses two bundled fonts, Arimo and Noto Emoji (about 2.5 MB, SIL OFL), not your system fonts; scanning system fonts is what makes resvg take tens of seconds on a large diagram. A custom `fontFamily` in `mermaidConfig` therefore applies to SVG but not PNG.
 
 Every other option — `tableOnly`, `ignoreEnums`, `ignoreViews`, `ignorePattern`, `usePrismaNames`, `showIndexes`, `includeComments`, `sortFields`, `disableEmoji` — works the same on both.
 

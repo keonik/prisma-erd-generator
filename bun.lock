@@ -12,11 +12,13 @@
         "@changesets/cli": "^3.0.3",
         "@hpcc-js/wasm-graphviz": "^1.30.0",
         "@mermaid-js/mermaid-cli": "^11.16.0",
+        "@resvg/resvg-js": "^2.6.2",
         "@types/node": "^22",
         "all-contributors-cli": "^6.26.1",
         "concurrently": "^10.0.7",
         "cross-env": "^7.0.3",
         "mermaid": "^12.4.0",
+        "mermaid-v13": "npm:mermaid@13.0.0-beta.6",
         "oxfmt": "^0.66.0",
         "oxlint": "^1.80.0",
         "prisma": "^7.10.1",
@@ -30,10 +32,14 @@
         "@hpcc-js/wasm-graphviz": "^1.0.0",
         "@mermaid-js/mermaid-cli": "^11.0.0",
         "@prisma/client": "^5.0.0 || ^6.0.0 || ^7.0.0",
+        "@resvg/resvg-js": "^2.6.2",
+        "mermaid": "^13.0.0-beta.6",
       },
       "optionalPeers": [
         "@hpcc-js/wasm-graphviz",
         "@mermaid-js/mermaid-cli",
+        "@resvg/resvg-js",
+        "mermaid",
       ],
     },
   },
@@ -195,15 +201,83 @@
 
     "@manypkg/tools": ["@manypkg/tools@2.1.2", "", { "dependencies": { "jju": "^1.4.0", "tinyglobby": "^0.2.13", "yaml": "^2.9.0" } }, "sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ=="],
 
-    "@mermaid-js/layout-elk": ["@mermaid-js/layout-elk@0.2.3", "", { "dependencies": { "d3": "^7.9.0", "elkjs": "^0.9.3" }, "peerDependencies": { "mermaid": "^11.0.2" } }, "sha512-m46RVGfvKK1PSMdAFGDz2nksI4jusEkFxvf0lb48bYWmqLQxZpjtpruiw29MbOy9rlWJtuMf9EzG9fAF8CVZbg=="],
+    "@mermaid-js/core": ["@mermaid-js/core@13.0.0-beta.6", "", {}, "sha512-+8HaS9Di1JmsYAcIKqdbCY19Xf0ms0XHLJXf2dIxl6pQftTaml85SQ61Yi4RSCpfEynSJWPDrNn6kzGcxQ5LPA=="],
 
-    "@mermaid-js/layout-tidy-tree": ["@mermaid-js/layout-tidy-tree@0.2.2", "", { "dependencies": { "d3": "^7.9.0" }, "peerDependencies": { "mermaid": "^11.0.2" } }, "sha512-8RmjDXjKJBxqTS1mICStm8zWRM45fSzs0SOrkp28+KsOGS2YEMFMVTwwRU8CsC6M1L+pDYZVjf1m9AC1c9Wndg=="],
+    "@mermaid-js/diagram-agentflow": ["@mermaid-js/diagram-agentflow@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-tb6fbHuqSORwit6U0K4u8AQZx+LCuxVdil+zlZk8R4p3B6aCnsnAiYp4dEWzmR+1Y+WbFojPIQA6F19UokwqEw=="],
+
+    "@mermaid-js/diagram-architecture": ["@mermaid-js/diagram-architecture@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-VGnf4gh4Kzagg1wjvvysU3FnWFn4D0k9FIid2uS5itXSARlAhyq42A9mxkCNhTYmr4duYx8ClS9+9uHCMyZNdg=="],
+
+    "@mermaid-js/diagram-block": ["@mermaid-js/diagram-block@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-CGR3N//wXcRByqX/jXchVXMU2+zmgR9FKwtCZZdYjKqGGPNn18SbZV2G8pwSDNfp3EFtmz8LfCybJJVAL7W6KA=="],
+
+    "@mermaid-js/diagram-c4": ["@mermaid-js/diagram-c4@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-/x1x2NbMRrUV8Wfb0wD4pVfsAW49RRUzlwl1ucQ9S+zqBi3JhNmWSWIV7ss/eq3Grcg52syE5HTP3zl6WqT3kQ=="],
+
+    "@mermaid-js/diagram-class": ["@mermaid-js/diagram-class@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-+fHXohEhkrggutxp6lkzShOrOjNAHHsuIUldRsxZFB1GpKJMWu6m6cWdxpl0xZ6ESXyEto86c+D2dJ1krfKDQw=="],
+
+    "@mermaid-js/diagram-cynefin": ["@mermaid-js/diagram-cynefin@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-HOIJ5kcOy3nFZjSfuaVhoMJZ/imVZRYA2KOlc3pkFTHpmGwYCK4IjW9IdVUOYO/P+wSFmjTtn0DKpfeFcO3JDw=="],
+
+    "@mermaid-js/diagram-er": ["@mermaid-js/diagram-er@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-PFswZtC+t3MuCTdpm15RzcBi17c+b5qHcuW9ZimHAqvANU17vTDHf+MZYgFes4gV6/3t1Naph0z71KN0ZSThjw=="],
+
+    "@mermaid-js/diagram-eventmodeling": ["@mermaid-js/diagram-eventmodeling@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-CpzYe0IFedlg56W26TzE08Xno/lf6rytqyjCsFNVRXf/tjuCQ6LIV1mFAfr9l1qyL1h6LW0hvqp+8E0WaNGOJw=="],
+
+    "@mermaid-js/diagram-flowchart": ["@mermaid-js/diagram-flowchart@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-iaD3MAbS4xYqqDVQyrINjRDi5xmr7NwdHZAJ+ACRVxx8wW3Ofp2TosZNPugHtuhyJN69QKXHS9RSLcXWcIRXYQ=="],
+
+    "@mermaid-js/diagram-gantt": ["@mermaid-js/diagram-gantt@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-soHkE3NgVwvUxg3V7pr9GNsTHCxM88v1SCRaONG9y/JkUjtFonLSqsMtGBh7KoHcTFHd3SpO4Y80LG4zmIjetg=="],
+
+    "@mermaid-js/diagram-gitgraph": ["@mermaid-js/diagram-gitgraph@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-+/fsPYuRLBtXO+qlotNg0shMZnY+xOaP1jNOdYhAOzunr3q/SOQDIZehwtVFFs35/KvGuTkHf3/QzCHX4FbTtQ=="],
+
+    "@mermaid-js/diagram-info": ["@mermaid-js/diagram-info@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-LcCDS+ZeXeiL0fT8EnbGhHGf95G5mZIKKE91C1WCrIUJ7EpwyDXmOuykjw80Wx9mrtjTS16fRZ4c7lqB+C+34g=="],
+
+    "@mermaid-js/diagram-ishikawa": ["@mermaid-js/diagram-ishikawa@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-Hv5/c5eGJ76S3BmaDVzPZzRON6EdYObnCJbQlKo39ZYo2nljdF/oHhlpr873cu8Lcb/Fh8/iiBQvtdHQUroNuw=="],
+
+    "@mermaid-js/diagram-journey": ["@mermaid-js/diagram-journey@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-/U+xmunqAu7yPejgzYJsufmW2QJMXr8ZP3smKFlQ8Fm41Or+VJazTMnDwHjf/HP0GaFWC1N8/o6zI6qHNk9Bzw=="],
+
+    "@mermaid-js/diagram-json": ["@mermaid-js/diagram-json@13.0.0-beta.2", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-IUwwNWazp0KqY2a5nvGr2pZ9jb21WSN714gKc6kiXak675npG8cNyoZz3VJoSqCySZxha6ZqIbTHZiSNqUq04A=="],
+
+    "@mermaid-js/diagram-kanban": ["@mermaid-js/diagram-kanban@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-9mbuMzwzvjvwLB0euhTnUgg6ARbtfcB/YNN/O5UAhDcjQ+GmcN7YK6ildQYJZG6xN4m25SQJWkIe4bIvtLbXEA=="],
+
+    "@mermaid-js/diagram-mindmap": ["@mermaid-js/diagram-mindmap@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-OfRhD2mkcnPC1+vUv0JUgOKrsntjsA2kzP6HPRjBI8tUJiIVcikzNf8zTm04qwEOFZE4uIUawlaosL3qTxPw0A=="],
+
+    "@mermaid-js/diagram-packet": ["@mermaid-js/diagram-packet@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-PhnzBzXdPv2pXCfbJBS4Z6fGnmRCB02/er/yYX03EHnJ8f47NZcxLQrPkj6F6JQLX9Xe7qQtEpkpXFIh8QeGNg=="],
+
+    "@mermaid-js/diagram-pie": ["@mermaid-js/diagram-pie@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-A7IcSEKEZTGAKFy5Md+zF3saMId4w2qza1z2hG1OkKE8OhbirU6QRlNUAvimmRqnOvilsu6am9bS5uQu0BRQ1w=="],
+
+    "@mermaid-js/diagram-quadrant": ["@mermaid-js/diagram-quadrant@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-qY3JbNal42UOPR5jk44VgavtzbfvVMr+y5IpOuHY7XrrLMGiE8ok3bSpWhrxRVEyWHG9Xd5wAZOXcxJ9uPABIA=="],
+
+    "@mermaid-js/diagram-radar": ["@mermaid-js/diagram-radar@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-DFmjU7aVGwNmjvOHpIv93HEPeCIxq3GzqPlMm/VCmHUE/AHpRlAT0qLXrZIP8XWCRYJokiE/fijDvdLQbPdYfA=="],
+
+    "@mermaid-js/diagram-railroad": ["@mermaid-js/diagram-railroad@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-RtQIbXYHg7zLxf36yxTZpAJHZn2qHoiIrYMVpVWRvFawv88dT+fW6OlI1U0dhYIkoxUzNiTCcBAYiWifPSRyyg=="],
+
+    "@mermaid-js/diagram-requirement": ["@mermaid-js/diagram-requirement@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-JZKIsdB+WMSbw9EyEdQKBIP6Q8WBqtQz5hVDNauvfsnOc3RrbypIm5XY6uDzKMfN0lQ8gdE6Gb510QkkRm4UHw=="],
+
+    "@mermaid-js/diagram-sankey": ["@mermaid-js/diagram-sankey@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-oJRluiQ7yOHXqJxAHbqBGdOVNdrnyzR8LGSrlQWyO1psJBnEKBf7RKFrzMPFhtQXremWCWmfpWFR7gPfOfZiiw=="],
+
+    "@mermaid-js/diagram-sequence": ["@mermaid-js/diagram-sequence@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-dRGkvm7hydv1UWJ/JpxyfaVj1GhmMmQGkMY2Fed5xXzCt5YSS2N3nBileWwFgfWjMUJ8ksCAMEqGHOxRf0whmg=="],
+
+    "@mermaid-js/diagram-state": ["@mermaid-js/diagram-state@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-Fo1yukIxyYTI9hKIb13xOXvkw597EtWi3HHb54xtAuOKZ4Z3ZVhUmz2NGrgRmTKcJmk6PgCzcYlJGr76Qpw1jA=="],
+
+    "@mermaid-js/diagram-timeline": ["@mermaid-js/diagram-timeline@13.0.0-beta.6", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-nvKOXayCEaEtua3gb1z1UmVB4Y3oJEq7CTUrhGZjTweeiwSFk/T5cpsF+GsOqbl84mHkFLraXOyJTNaizLNMeA=="],
+
+    "@mermaid-js/diagram-treemap": ["@mermaid-js/diagram-treemap@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-UO7Ivcm93ZSqGD4Ur934f7gUr0c+GQidjobUGLzPXNQYoOLZtap4T4ZJYeVntj0RROBeXDe56bSmRMtSFVT/oA=="],
+
+    "@mermaid-js/diagram-treeview": ["@mermaid-js/diagram-treeview@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-Pl/wwnP3uc30XA14aNB2okv5nOt7TSasDNLaIotjo3qNQWeL+UiJoAeZBkyvFeH3KNnfMnwXMnBe2vvO2FmBGg=="],
+
+    "@mermaid-js/diagram-usecase": ["@mermaid-js/diagram-usecase@13.0.0-beta.4", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-XNQLFXwNKx61QJWkw6dG2CnbChdCeOe0fSuhnOwSn3Afvxj+NG8yXsadvnG1zO29U/gENQHIA6U9lFOz+azzKg=="],
+
+    "@mermaid-js/diagram-venn": ["@mermaid-js/diagram-venn@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-aBMOVmS1yCh1jH2GKFCqg61dNCvNr5LPlKiJ91gt+qGgPuG4p6652gwl5lNp5vFqA+X66ywxvylAXfFBbDZLvw=="],
+
+    "@mermaid-js/diagram-wardley": ["@mermaid-js/diagram-wardley@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-D/7Q+WiO7gOD1CoB/qJiu9iaqnWONYNe2WYFf77MBtu9bRx+9IqDTzYOqv1JsUeK7MVEIRLikHIyuwjp//ov0g=="],
+
+    "@mermaid-js/diagram-xychart": ["@mermaid-js/diagram-xychart@13.0.0-beta.5", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-JtXCSuiBR1Lann2cTyhmtq+ZvR+hcRodN5+qLn8E5R8Hsno0TKWSSzFEZxMFHJxPyMy7ooNxiSOeK0C9+CjDSA=="],
+
+    "@mermaid-js/diagram-zenuml": ["@mermaid-js/diagram-zenuml@13.0.0-beta.1", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/shared": "13.0.0-beta.3" } }, "sha512-5BttjnY+Q/tSy5bBhv2JjVhGBDI2GUAGZkMNy42iRo+ZtrHvSolxGvC7b4oHw2Fn2DLg1iOmPRi45e02JMVHFw=="],
+
+    "@mermaid-js/mermaid-base": ["@mermaid-js/mermaid-base@13.0.0-beta.1", "", { "dependencies": { "@mermaid-js/core": "13.0.0-beta.6" } }, "sha512-uHZBPRNvIvTWlI4z7t+MRbTSey7fkaog1WHjCyYAhChTOK2cTkWFw683/vgCdwP9nSaXVLmglVc+zuMsWobbyg=="],
 
     "@mermaid-js/mermaid-cli": ["@mermaid-js/mermaid-cli@11.16.0", "", { "dependencies": { "@fortawesome/fontawesome-free": "^6.0.0 || ^7.0.1", "@mermaid-js/layout-elk": "^0.1.5 || ^0.2.0", "@mermaid-js/mermaid-zenuml": "^0.2.0", "chalk": "^5.0.1", "commander": "^13.1.0", "import-meta-resolve": "^4.1.0", "katex": "^0.16.25", "mermaid": "^11.14.0", "p-limit": "^6.2.0" }, "optionalDependencies": { "@mermaid-js/layout-tidy-tree": "^0.2.1" }, "peerDependencies": { "puppeteer": "^23 || ^24 || ^25" }, "bin": { "mmdc": "src/cli.js" } }, "sha512-0InK2nbVIMtzVzCugmdvPkAuvS6wRUqU6Utntff1n8c7lgfRZAdhKY6PSKvcIK9nFmuOUzAgB5+x/XWcroZ7Zg=="],
 
-    "@mermaid-js/mermaid-zenuml": ["@mermaid-js/mermaid-zenuml@0.2.3", "", { "dependencies": { "@zenuml/core": "^3.47.0" }, "peerDependencies": { "mermaid": "^10 || ^11" } }, "sha512-RGBtgL6fc+5Y2Jm9odOH9HRJ80BP4l6atBYnAK5bBzEowF0PU3UtvZRRcbFxImPGPuLIzqZq31ur8lVO0AoF3Q=="],
-
     "@mermaid-js/parser": ["@mermaid-js/parser@2.0.1", "", { "dependencies": { "@chevrotain/types": "~13.2.0" } }, "sha512-j37dj/h6p6pots1L7pLPPNuABEEu9WP4OYg9pW1g+nYG331j0+3canE9OagtYdytYvdSAMG+2fKU5cxep6LgjA=="],
+
+    "@mermaid-js/shared": ["@mermaid-js/shared@13.0.0-beta.3", "", { "peerDependencies": { "@mermaid-js/core": "13.0.0-beta.6" } }, "sha512-/P49jagwkNF+h/LVqsbo/Ne8Td2FgyDTTQcFXJ6TAqALno8dts7wPnJcWULiHRnTyr8ju0XFasPtGL0UywfCcg=="],
 
     "@napi-rs/canvas": ["@napi-rs/canvas@0.1.100", "", { "optionalDependencies": { "@napi-rs/canvas-android-arm64": "0.1.100", "@napi-rs/canvas-darwin-arm64": "0.1.100", "@napi-rs/canvas-darwin-x64": "0.1.100", "@napi-rs/canvas-linux-arm-gnueabihf": "0.1.100", "@napi-rs/canvas-linux-arm64-gnu": "0.1.100", "@napi-rs/canvas-linux-arm64-musl": "0.1.100", "@napi-rs/canvas-linux-riscv64-gnu": "0.1.100", "@napi-rs/canvas-linux-x64-gnu": "0.1.100", "@napi-rs/canvas-linux-x64-musl": "0.1.100", "@napi-rs/canvas-win32-arm64-msvc": "0.1.100", "@napi-rs/canvas-win32-x64-msvc": "0.1.100" } }, "sha512-xglYA6q3XO5P3BNJYxVZ1IV7DLVjp1Py6nwag88YntrS+3vKHyYcMqXVS4ZztJmwz2uGvz1FWhI/4LgbR5uQDA=="],
 
@@ -362,6 +436,32 @@
     "@react-aria/interactions": ["@react-aria/interactions@3.28.1", "", { "dependencies": { "@react-types/shared": "^3.34.0", "@swc/helpers": "^0.5.0", "react-aria": "^3.48.0" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1", "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1" } }, "sha512-Bqb+HrD5I5MHS2SKBhISYqo2SW8Y2dfzgF/Y1lIJq7xqLxheo9vzxPGEHhz+XzkgGfoqEJx8A6a3C7uiqS3HWA=="],
 
     "@react-types/shared": ["@react-types/shared@3.36.1", "", { "peerDependencies": { "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1" } }, "sha512-AzsuD9OfxTOZMMvTRhlN3oHBwOmFN7tDh27LzqmHt4+uOgPhJT7ZM7/kVs/8/o0WxayMUIk3hBmCFRHv1FUoag=="],
+
+    "@resvg/resvg-js": ["@resvg/resvg-js@2.6.2", "", { "optionalDependencies": { "@resvg/resvg-js-android-arm-eabi": "2.6.2", "@resvg/resvg-js-android-arm64": "2.6.2", "@resvg/resvg-js-darwin-arm64": "2.6.2", "@resvg/resvg-js-darwin-x64": "2.6.2", "@resvg/resvg-js-linux-arm-gnueabihf": "2.6.2", "@resvg/resvg-js-linux-arm64-gnu": "2.6.2", "@resvg/resvg-js-linux-arm64-musl": "2.6.2", "@resvg/resvg-js-linux-x64-gnu": "2.6.2", "@resvg/resvg-js-linux-x64-musl": "2.6.2", "@resvg/resvg-js-win32-arm64-msvc": "2.6.2", "@resvg/resvg-js-win32-ia32-msvc": "2.6.2", "@resvg/resvg-js-win32-x64-msvc": "2.6.2" } }, "sha512-xBaJish5OeGmniDj9cW5PRa/PtmuVU3ziqrbr5xJj901ZDN4TosrVaNZpEiLZAxdfnhAe7uQ7QFWfjPe9d9K2Q=="],
+
+    "@resvg/resvg-js-android-arm-eabi": ["@resvg/resvg-js-android-arm-eabi@2.6.2", "", { "os": "android", "cpu": "arm" }, "sha512-FrJibrAk6v29eabIPgcTUMPXiEz8ssrAk7TXxsiZzww9UTQ1Z5KAbFJs+Z0Ez+VZTYgnE5IQJqBcoSiMebtPHA=="],
+
+    "@resvg/resvg-js-android-arm64": ["@resvg/resvg-js-android-arm64@2.6.2", "", { "os": "android", "cpu": "arm64" }, "sha512-VcOKezEhm2VqzXpcIJoITuvUS/fcjIw5NA/w3tjzWyzmvoCdd+QXIqy3FBGulWdClvp4g+IfUemigrkLThSjAQ=="],
+
+    "@resvg/resvg-js-darwin-arm64": ["@resvg/resvg-js-darwin-arm64@2.6.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-nmok2LnAd6nLUKI16aEB9ydMC6Lidiiq2m1nEBDR1LaaP7FGs4AJ90qDraxX+CWlVuRlvNjyYJTNv8qFjtL9+A=="],
+
+    "@resvg/resvg-js-darwin-x64": ["@resvg/resvg-js-darwin-x64@2.6.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-GInyZLjgWDfsVT6+SHxQVRwNzV0AuA1uqGsOAW+0th56J7Nh6bHHKXHBWzUrihxMetcFDmQMAX1tZ1fZDYSRsw=="],
+
+    "@resvg/resvg-js-linux-arm-gnueabihf": ["@resvg/resvg-js-linux-arm-gnueabihf@2.6.2", "", { "os": "linux", "cpu": "arm" }, "sha512-YIV3u/R9zJbpqTTNwTZM5/ocWetDKGsro0SWp70eGEM9eV2MerWyBRZnQIgzU3YBnSBQ1RcxRZvY/UxwESfZIw=="],
+
+    "@resvg/resvg-js-linux-arm64-gnu": ["@resvg/resvg-js-linux-arm64-gnu@2.6.2", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-zc2BlJSim7YR4FZDQ8OUoJg5holYzdiYMeobb9pJuGDidGL9KZUv7SbiD4E8oZogtYY42UZEap7dqkkYuA91pg=="],
+
+    "@resvg/resvg-js-linux-arm64-musl": ["@resvg/resvg-js-linux-arm64-musl@2.6.2", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-3h3dLPWNgSsD4lQBJPb4f+kvdOSJHa5PjTYVsWHxLUzH4IFTJUAnmuWpw4KqyQ3NA5QCyhw4TWgxk3jRkQxEKg=="],
+
+    "@resvg/resvg-js-linux-x64-gnu": ["@resvg/resvg-js-linux-x64-gnu@2.6.2", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-IVUe+ckIerA7xMZ50duAZzwf1U7khQe2E0QpUxu5MBJNao5RqC0zwV/Zm965vw6D3gGFUl7j4m+oJjubBVoftw=="],
+
+    "@resvg/resvg-js-linux-x64-musl": ["@resvg/resvg-js-linux-x64-musl@2.6.2", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-UOf83vqTzoYQO9SZ0fPl2ZIFtNIz/Rr/y+7X8XRX1ZnBYsQ/tTb+cj9TE+KHOdmlTFBxhYzVkP2lRByCzqi4jQ=="],
+
+    "@resvg/resvg-js-win32-arm64-msvc": ["@resvg/resvg-js-win32-arm64-msvc@2.6.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-7C/RSgCa+7vqZ7qAbItfiaAWhyRSoD4l4BQAbVDqRRsRgY+S+hgS3in0Rxr7IorKUpGE69X48q6/nOAuTJQxeQ=="],
+
+    "@resvg/resvg-js-win32-ia32-msvc": ["@resvg/resvg-js-win32-ia32-msvc@2.6.2", "", { "os": "win32", "cpu": "ia32" }, "sha512-har4aPAlvjnLcil40AC77YDIk6loMawuJwFINEM7n0pZviwMkMvjb2W5ZirsNOZY4aDbo5tLx0wNMREp5Brk+w=="],
+
+    "@resvg/resvg-js-win32-x64-msvc": ["@resvg/resvg-js-win32-x64-msvc@2.6.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ=="],
 
     "@rollup/rollup-android-arm-eabi": ["@rollup/rollup-android-arm-eabi@4.63.0", "", { "os": "android", "cpu": "arm" }, "sha512-70TeIFezKKy65LgAVyQh+w94/gjWhvPWaLaGGeMEgVrPkQhuj/M5bAYYZzIFUj9Y69oHyTm5Um/R6gcLh4A8JA=="],
 
@@ -855,6 +955,8 @@
 
     "mermaid": ["mermaid@12.4.0", "", { "dependencies": { "@braintree/sanitize-url": "^7.1.2", "@iconify/utils": "^3.0.2", "@mermaid-js/parser": "^2.0.1", "@types/d3": "^7.4.3", "@upsetjs/venn.js": "^2.0.0", "chevrotain": "~13.2.0", "cytoscape": "^3.34.0", "cytoscape-cose-bilkent": "^4.1.0", "cytoscape-fcose": "^2.2.0", "d3": "^7.9.0", "d3-sankey": "^0.12.3", "dagre-d3-es": "7.0.14", "dayjs": "^1.11.21", "dompurify": "^3.4.17", "elkjs": "^0.12.0", "es-toolkit": "^1.45.1", "katex": "^0.18.0", "khroma": "^2.1.0", "marked": "^16.3.0", "roughjs": "^4.6.6", "stylis": "^4.3.6", "ts-dedent": "^2.2.0" } }, "sha512-j2gvsGUFeS/53WdYLl9H5G2YtMZX9G/PlCvV3E5Pf4j5XSnK19DwazU6wki7OTcKeYKed7+qujRDLhy8NV2zBg=="],
 
+    "mermaid-v13": ["mermaid@13.0.0-beta.6", "", { "dependencies": { "@mermaid-js/core": "13.0.0-beta.6", "@mermaid-js/diagram-agentflow": "13.0.0-beta.4", "@mermaid-js/diagram-architecture": "13.0.0-beta.4", "@mermaid-js/diagram-block": "13.0.0-beta.4", "@mermaid-js/diagram-c4": "13.0.0-beta.4", "@mermaid-js/diagram-class": "13.0.0-beta.6", "@mermaid-js/diagram-cynefin": "13.0.0-beta.6", "@mermaid-js/diagram-er": "13.0.0-beta.6", "@mermaid-js/diagram-eventmodeling": "13.0.0-beta.4", "@mermaid-js/diagram-flowchart": "13.0.0-beta.6", "@mermaid-js/diagram-gantt": "13.0.0-beta.5", "@mermaid-js/diagram-gitgraph": "13.0.0-beta.5", "@mermaid-js/diagram-info": "13.0.0-beta.5", "@mermaid-js/diagram-ishikawa": "13.0.0-beta.4", "@mermaid-js/diagram-journey": "13.0.0-beta.6", "@mermaid-js/diagram-json": "13.0.0-beta.2", "@mermaid-js/diagram-kanban": "13.0.0-beta.5", "@mermaid-js/diagram-mindmap": "13.0.0-beta.5", "@mermaid-js/diagram-packet": "13.0.0-beta.5", "@mermaid-js/diagram-pie": "13.0.0-beta.6", "@mermaid-js/diagram-quadrant": "13.0.0-beta.6", "@mermaid-js/diagram-radar": "13.0.0-beta.5", "@mermaid-js/diagram-railroad": "13.0.0-beta.4", "@mermaid-js/diagram-requirement": "13.0.0-beta.4", "@mermaid-js/diagram-sankey": "13.0.0-beta.5", "@mermaid-js/diagram-sequence": "13.0.0-beta.6", "@mermaid-js/diagram-state": "13.0.0-beta.6", "@mermaid-js/diagram-timeline": "13.0.0-beta.6", "@mermaid-js/diagram-treemap": "13.0.0-beta.5", "@mermaid-js/diagram-treeview": "13.0.0-beta.4", "@mermaid-js/diagram-usecase": "13.0.0-beta.4", "@mermaid-js/diagram-venn": "13.0.0-beta.5", "@mermaid-js/diagram-wardley": "13.0.0-beta.5", "@mermaid-js/diagram-xychart": "13.0.0-beta.5", "@mermaid-js/diagram-zenuml": "13.0.0-beta.1", "@mermaid-js/mermaid-base": "13.0.0-beta.1", "@mermaid-js/shared": "13.0.0-beta.3" }, "bin": { "mermaid": "dist/cli.js" } }, "sha512-gIufJhvXt+aWwYIR9SII+h541p6C92rWeV+6zKBLvbuuBUBCPF1J+FSwzazuQ3OafPN6AQXVfQsoUvyJD680Aw=="],
+
     "mimic-fn": ["mimic-fn@2.1.0", "", {}, "sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg=="],
 
     "mitt": ["mitt@3.0.1", "", {}, "sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw=="],
@@ -1119,7 +1221,11 @@
 
     "@headlessui/react/@floating-ui/react": ["@floating-ui/react@0.26.28", "", { "dependencies": { "@floating-ui/react-dom": "^2.1.2", "@floating-ui/utils": "^0.2.8", "tabbable": "^6.0.0" }, "peerDependencies": { "react": ">=16.8.0", "react-dom": ">=16.8.0" } }, "sha512-yORQuuAtVpiRjpMhdc0wJj06b9JFjrYF4qp96j++v2NBpbi6SEGF7donUJ3TMieerQ6qVkAv1tgr7L4r5roTqw=="],
 
-    "@mermaid-js/layout-elk/elkjs": ["elkjs@0.9.3", "", {}, "sha512-f/ZeWvW/BCXbhGEf1Ujp29EASo/lk1FDnETgNKwJrsVvGZhUWCZyg3xLJjAsxfOmt8KjswHmI5EwCQcPMpOYhQ=="],
+    "@mermaid-js/mermaid-cli/@mermaid-js/layout-elk": ["@mermaid-js/layout-elk@0.2.3", "", { "dependencies": { "d3": "^7.9.0", "elkjs": "^0.9.3" }, "peerDependencies": { "mermaid": "^11.0.2" } }, "sha512-m46RVGfvKK1PSMdAFGDz2nksI4jusEkFxvf0lb48bYWmqLQxZpjtpruiw29MbOy9rlWJtuMf9EzG9fAF8CVZbg=="],
+
+    "@mermaid-js/mermaid-cli/@mermaid-js/layout-tidy-tree": ["@mermaid-js/layout-tidy-tree@0.2.2", "", { "dependencies": { "d3": "^7.9.0" }, "peerDependencies": { "mermaid": "^11.0.2" } }, "sha512-8RmjDXjKJBxqTS1mICStm8zWRM45fSzs0SOrkp28+KsOGS2YEMFMVTwwRU8CsC6M1L+pDYZVjf1m9AC1c9Wndg=="],
+
+    "@mermaid-js/mermaid-cli/@mermaid-js/mermaid-zenuml": ["@mermaid-js/mermaid-zenuml@0.2.3", "", { "dependencies": { "@zenuml/core": "^3.47.0" }, "peerDependencies": { "mermaid": "^10 || ^11" } }, "sha512-RGBtgL6fc+5Y2Jm9odOH9HRJ80BP4l6atBYnAK5bBzEowF0PU3UtvZRRcbFxImPGPuLIzqZq31ur8lVO0AoF3Q=="],
 
     "@mermaid-js/mermaid-cli/mermaid": ["mermaid@11.17.2", "", { "dependencies": { "@braintree/sanitize-url": "^7.1.2", "@iconify/utils": "^3.0.2", "@mermaid-js/parser": "^1.2.1", "@types/d3": "^7.4.3", "@upsetjs/venn.js": "^2.0.0", "cytoscape": "^3.34.0", "cytoscape-cose-bilkent": "^4.1.0", "cytoscape-fcose": "^2.2.0", "d3": "^7.9.0", "d3-sankey": "^0.12.3", "dagre-d3-es": "7.0.14", "dayjs": "^1.11.21", "dompurify": "^3.3.3", "es-toolkit": "^1.45.1", "fastdom": "1.0.12", "katex": "^0.16.47", "khroma": "^2.1.0", "marked": "^16.3.0", "roughjs": "^4.6.6", "stylis": "^4.3.6", "ts-dedent": "^2.2.0", "uuid": "^11.1.0 || ^12 || ^13 || ^14.0.0" } }, "sha512-V6K3C8EBdEsPFZXSKMJe6ppQOENxuHARr9GvHX4hh47lAbhMRD9qf4oEK7LoaRQxULMa80/qt5gHO73aCleBBg=="],
 
@@ -1218,6 +1324,8 @@
     "tsup/tinyexec": ["tinyexec@0.3.2", "", {}, "sha512-KQQR9yN7R5+OSwaK0XQoj22pwHoTlgYqmUscPYoknOoWCWfj/5/ABTMRi69FrKU5ffPVh5QcFikpWJI/P1ocHA=="],
 
     "vitest/tinyexec": ["tinyexec@1.3.0", "", {}, "sha512-QKAl9m8gWWGHV8jZcPeym6j+XULi6tOf1mT83WYJ4Lk2ytW/uwAWkrP0uFsdoYMdueVJ0qs26wZ+23xeB4ibNQ=="],
+
+    "@mermaid-js/mermaid-cli/@mermaid-js/layout-elk/elkjs": ["elkjs@0.9.3", "", {}, "sha512-f/ZeWvW/BCXbhGEf1Ujp29EASo/lk1FDnETgNKwJrsVvGZhUWCZyg3xLJjAsxfOmt8KjswHmI5EwCQcPMpOYhQ=="],
 
     "@mermaid-js/mermaid-cli/mermaid/@mermaid-js/parser": ["@mermaid-js/parser@1.2.1", "", { "dependencies": { "@chevrotain/types": "~11.1.2" } }, "sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw=="],
 
