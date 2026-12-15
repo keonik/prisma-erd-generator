@@ -1,12 +1,12 @@
 export interface PrismaERDConfig {
     theme?: string
-    /** which diagram renderer to use: 'mermaid' (default), 'graphviz', 'mermaid-v13' or 'diagrid' */
+    /** which diagram renderer to use: 'mermaid' (default), 'graphviz', 'mermaid-v13' or 'eel' */
     renderer?: string
     mmdcPath?: string
-    /** path to the diagrid binary, when it is not on PATH */
-    diagridPath?: string
-    /** 'true' for diagrid's quicker layout */
-    diagridFast?: string
+    /** path to the eel binary, when it is not on PATH */
+    eelPath?: string
+    /** 'true' for eel's quicker layout */
+    eelFast?: string
     tableOnly?: string
     disableEmoji?: string
     ignoreEnums?: string

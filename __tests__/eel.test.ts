@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { resolveBinary, writeDiagrid } from "../src/renderers/diagrid";
+import { resolveBinary, writeEel } from "../src/renderers/eel";
 import type { RenderContext } from "../types/renderer";
 
-const tmpDir = path.join(__dirname, "tmp-diagrid");
+const tmpDir = path.join(__dirname, "tmp-eel");
 
 const diagram = `erDiagram
   "users" {
@@ -24,41 +24,41 @@ const ctx = (output: string, config = {}, theme = "forest"): RenderContext => ({
   theme,
 });
 
-describe("diagrid renderer", () => {
+describe("eel renderer", () => {
   beforeEach(() => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
     fs.mkdirSync(tmpDir, { recursive: true });
   });
   afterEach(() => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
-    delete process.env.DIAGRID_PATH;
+    delete process.env.EEL_PATH;
   });
 
   it("writes mermaid text without running the binary", () => {
     const md = path.join(tmpDir, "erd.md");
-    writeDiagrid(diagram, ctx(md, { diagridPath: "/nonexistent" }));
+    writeEel(diagram, ctx(md, { eelPath: "/nonexistent" }));
     expect(fs.readFileSync(md, "utf8")).toBe(
       `\`\`\`mermaid\n${diagram}\`\`\`\n`
     );
   });
 
-  it("prefers diagridPath, then DIAGRID_PATH, then PATH", () => {
-    expect(resolveBinary(ctx("x.svg", { diagridPath: "/a" }))).toBe("/a");
-    process.env.DIAGRID_PATH = "/b";
+  it("prefers eelPath, then EEL_PATH, then PATH", () => {
+    expect(resolveBinary(ctx("x.svg", { eelPath: "/a" }))).toBe("/a");
+    process.env.EEL_PATH = "/b";
     expect(resolveBinary(ctx("x.svg"))).toBe("/b");
-    delete process.env.DIAGRID_PATH;
-    expect(resolveBinary(ctx("x.svg"))).toBe("diagrid");
+    delete process.env.EEL_PATH;
+    expect(resolveBinary(ctx("x.svg"))).toBe("eel");
   });
 
   it("explains how to install the binary when it is missing", () => {
     expect(() =>
-      writeDiagrid(
+      writeEel(
         diagram,
         ctx(path.join(tmpDir, "erd.svg"), {
-          diagridPath: path.join(tmpDir, "nope"),
+          eelPath: path.join(tmpDir, "nope"),
         })
       )
-    ).toThrow(/could not find the `diagrid` binary/);
+    ).toThrow(/could not find the `eel` binary/);
   });
 
   it.skipIf(process.platform === "win32")(
@@ -72,9 +72,9 @@ describe("diagrid renderer", () => {
         { mode: 0o755 }
       );
       const output = path.join(tmpDir, "erd.svg");
-      writeDiagrid(
+      writeEel(
         diagram,
-        ctx(output, { diagridPath: stub, diagridFast: "true" }, "dark")
+        ctx(output, { eelPath: stub, eelFast: "true" }, "dark")
       );
       const args = fs.readFileSync(log, "utf8");
       expect(args).toContain("-o " + output);
@@ -92,20 +92,20 @@ describe("diagrid renderer", () => {
         mode: 0o755,
       });
       expect(() =>
-        writeDiagrid(
+        writeEel(
           diagram,
-          ctx(path.join(tmpDir, "erd.svg"), { diagridPath: stub })
+          ctx(path.join(tmpDir, "erd.svg"), { eelPath: stub })
         )
-      ).toThrow(/with diagrid: bad input/);
+      ).toThrow(/with eel: bad input/);
     }
   );
 
   // end to end, only when a real binary is available
-  const real = process.env.DIAGRID_PATH_FOR_TESTS;
+  const real = process.env.EEL_PATH_FOR_TESTS;
   it.skipIf(!real)("draws an SVG and a PNG with the real binary", () => {
     for (const ext of ["svg", "png"]) {
       const output = path.join(tmpDir, `erd.${ext}`);
-      writeDiagrid(diagram, ctx(output, { diagridPath: real }));
+      writeEel(diagram, ctx(output, { eelPath: real }));
       expect(fs.statSync(output).size).toBeGreaterThan(500);
     }
     expect(fs.readFileSync(path.join(tmpDir, "erd.svg"), "utf8")).toContain(

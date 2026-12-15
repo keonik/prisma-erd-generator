@@ -4,26 +4,26 @@ import path from "node:path";
 import type { RenderContext } from "@/types/renderer";
 
 /**
- * diagrid renderer: Mermaid syntax in, a standalone ~3 MB binary draws it.
- * No Node engine, no Puppeteer, no Chromium. https://github.com/keonik/diagrid
+ * eel renderer: Mermaid syntax in, a standalone ~3 MB binary draws it.
+ * No Node engine, no Puppeteer, no Chromium. https://github.com/keonik/eel
  */
 
-const missingMessage = `prisma-erd-generator: the diagrid renderer could not find the \`diagrid\` binary.
-Install it from https://github.com/keonik/diagrid/releases (or \`cargo install --git https://github.com/keonik/diagrid\`),
-then put it on your PATH, or point at it with \`diagridPath = "/path/to/diagrid"\` in the generator block
-(the DIAGRID_PATH environment variable works too).`;
+const missingMessage = `prisma-erd-generator: the eel renderer could not find the \`eel\` binary.
+Install it from https://github.com/keonik/eel/releases (or \`cargo install --git https://github.com/keonik/eel\`),
+then put it on your PATH, or point at it with \`eelPath = "/path/to/eel"\` in the generator block
+(the EEL_PATH environment variable works too).`;
 
-/** diagridPath option, then DIAGRID_PATH, then `diagrid` on PATH */
+/** eelPath option, then EEL_PATH, then `eel` on PATH */
 export const resolveBinary = (ctx: RenderContext): string =>
-  ctx.config.diagridPath || process.env.DIAGRID_PATH || "diagrid";
+  ctx.config.eelPath || process.env.EEL_PATH || "eel";
 
-/** diagrid's theme names match mermaid's four built-ins */
+/** eel's theme names match mermaid's four built-ins */
 const themeArgs = (theme: string): string[] =>
   ["default", "forest", "dark", "neutral"].includes(theme)
     ? ["--theme", theme]
     : [];
 
-export function writeDiagrid(mermaid: string, ctx: RenderContext): void {
+export function writeEel(mermaid: string, ctx: RenderContext): void {
   const { output } = ctx;
 
   // Text output needs no engine at all.
@@ -32,11 +32,11 @@ export function writeDiagrid(mermaid: string, ctx: RenderContext): void {
   }
   if (output.endsWith(".mmd")) return fs.writeFileSync(output, mermaid);
 
-  const input = path.join(ctx.tmpDir, "diagrid-input.mmd");
+  const input = path.join(ctx.tmpDir, "eel-input.mmd");
   fs.writeFileSync(input, mermaid);
 
   const args = [input, "-o", output, ...themeArgs(ctx.theme)];
-  if (ctx.config.diagridFast === "true") args.push("--fast");
+  if (ctx.config.eelFast === "true") args.push("--fast");
 
   const result = spawnSync(resolveBinary(ctx), args, { encoding: "utf8" });
   if ((result.error as NodeJS.ErrnoException | undefined)?.code === "ENOENT") {
@@ -44,12 +44,12 @@ export function writeDiagrid(mermaid: string, ctx: RenderContext): void {
   }
   if (result.error) {
     throw new Error(
-      `Issue generating ER Diagram with diagrid: ${result.error.message}`
+      `Issue generating ER Diagram with eel: ${result.error.message}`
     );
   }
   if (result.status !== 0) {
     throw new Error(
-      `Issue generating ER Diagram with diagrid: ${(
+      `Issue generating ER Diagram with eel: ${(
         result.stderr || result.stdout
       ).trim()}`
     );
