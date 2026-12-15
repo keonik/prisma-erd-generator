@@ -61,12 +61,18 @@ jobs:
 
   smoke-test:
     strategy:
+      fail-fast: false
       matrix:
-        os: ["ubuntu-22.04", "windows-latest", "macos-latest"]
+        os: ["ubuntu-22.04", "windows-latest"]
         node-version: ["20", "22"]
         # 5.22.0 and 7.0.0 are the floors of the supported majors; 7.10.0 is
         # the newest stable. Prisma 8 is deliberately absent — see #315.
         prisma-version: ["5.22.0", "6.15.0", "7.0.0", "7.10.0"]
+        # macOS runners are scarce and a queued job is cancelled after ~15 min,
+        # so only the two ends of the range run there.
+        include:
+          - { os: "macos-latest", node-version: "20", prisma-version: "5.22.0" }
+          - { os: "macos-latest", node-version: "22", prisma-version: "7.10.0" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
