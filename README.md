@@ -94,7 +94,7 @@ generator erd {
 | `mermaid` (default) | `svg` `png` `pdf` `md` `mmd` | `@mermaid-js/mermaid-cli` for images (~470 MB, bundles Chromium) | crow's-foot ER notation |
 | `graphviz` | `svg` `dot` | `@hpcc-js/wasm-graphviz` (~2 MB, no browser) | plainer diagram, no ER notation |
 | `mermaid-v13` | `svg` `png` `md` `mmd` | `mermaid@v13-beta` (~35 MB) and, for `png`, `@resvg/resvg-js` (~3 MB). No browser | crow's-foot ER notation, beta engine, no `pdf` |
-| `eel` | `svg` `png` `excalidraw` `md` `mmd` | the [`eel`](https://github.com/keonik/eel) binary (~3 MB; `npm i -D @keonik/eel`, `cargo install eel` or a release download). No browser, no Node engine | crow's-foot ER notation, its own layout, no `pdf` |
+| `eel` | `svg` `png` `excalidraw` `md` `mmd` | the [`eel`](https://github.com/keonik/eel) binary (~3 MB; `npm i -D @keonik/eel`, `cargo install eel` or a release download; lookup order: `eelPath`, `EEL_PATH`, installed `@keonik/eel`, `PATH`). No browser, no Node engine | crow's-foot ER notation, its own layout, no `pdf` |
 
 `graphviz` exists for anyone who wants an image without a browser. Mermaid lays out with `getBBox()`, which needs a real DOM — that is why the mermaid CLI ships Chromium. Graphviz does its own layout in WebAssembly, so it works the same in a slim container or a CI job with nothing installed:
 
@@ -132,7 +132,7 @@ On the 148-entity cal.com schema the generator reports about 0.23 s for the SVG 
 
 #### `eel`
 
-The same Mermaid diagram text, drawn by [eel](https://github.com/keonik/eel): one ~3 MB native binary with its own layout, edge routing and PNG encoder. There is no browser or Node engine. Install it with `npm i -D @keonik/eel` (a small wrapper that downloads the native binary; the generator finds it in `node_modules/.bin`), `cargo install eel`, or download a build from the [releases](https://github.com/keonik/eel/releases) (Linux, macOS, Windows) and put it on your `PATH`:
+The same Mermaid diagram text, drawn by [eel](https://github.com/keonik/eel): one ~3 MB native binary with its own layout, edge routing and PNG encoder. There is no browser or Node engine. Install it with `npm i -D @keonik/eel` (a small wrapper that downloads the native binary; the generator resolves the installed package, so that is the whole setup), `cargo install eel`, or download a build from the [releases](https://github.com/keonik/eel/releases) (Linux, macOS, Windows) and put it on your `PATH`:
 
 ```prisma
 generator erd {
@@ -140,7 +140,7 @@ generator erd {
   output      = "../ERD.svg"
   renderer    = "eel"
   theme       = "forest"
-  # eelPath = "/path/to/eel"   # if it is not installed via npm or on PATH (EEL_PATH works too)
+  # eelPath = "/path/to/eel"   # overrides the lookup: eelPath, EEL_PATH, installed @keonik/eel, then PATH
   # eelFast = "true"               # quicker layout for very large schemas
 }
 ```

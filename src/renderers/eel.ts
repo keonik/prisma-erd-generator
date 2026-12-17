@@ -14,27 +14,24 @@ Install it with \`npm i -D @keonik/eel\`, \`cargo install eel\`, or a release bi
 https://github.com/keonik/eel/releases (on your PATH), or point at it with \`eelPath = "/path/to/eel"\` in the generator block
 (the EEL_PATH environment variable works too).`
 
-const exe = process.platform === 'win32' ? 'eel.cmd' : 'eel'
-
-/** The eel an installed `@keonik/eel` package provides, if any */
-const installedBinary = (): string | undefined => {
-    const roots = [process.cwd()]
+/**
+ * The launcher of an installed `@keonik/eel` package, if the project has one.
+ * The package ships `bin/eel.js`, which runs (and on first use downloads) the
+ * native binary, so it is run through node.
+ */
+const installedLauncher = (): string | undefined => {
     try {
         const pkg = createRequire(path.join(process.cwd(), 'noop.js')).resolve(
             '@keonik/eel/package.json'
         )
-        // <root>/node_modules/@keonik/eel/package.json -> <root>/node_modules/.bin
-        roots.unshift(path.resolve(path.dirname(pkg), '..', '..', '..'))
+        const launcher = path.join(path.dirname(pkg), 'bin', 'eel.js')
+        if (fs.existsSync(launcher)) return launcher
     } catch {}
-    for (const root of roots) {
-        const bin = path.join(root, 'node_modules', '.bin', exe)
-        if (fs.existsSync(bin)) return bin
-    }
 }
 
 /** eelPath option, EEL_PATH, an installed @keonik/eel, then `eel` on PATH */
 export const resolveBinary = (ctx: RenderContext): string =>
-    ctx.config.eelPath || process.env.EEL_PATH || installedBinary() || 'eel'
+    ctx.config.eelPath || process.env.EEL_PATH || installedLauncher() || 'eel'
 
 /** eel's theme names match mermaid's four built-ins */
 const themeArgs = (theme: string): string[] =>
@@ -57,7 +54,10 @@ export function writeEel(mermaid: string, ctx: RenderContext): void {
     const args = [input, '-o', output, ...themeArgs(ctx.theme)]
     if (ctx.config.eelFast === 'true') args.push('--fast')
 
-    const result = spawnSync(resolveBinary(ctx), args, { encoding: 'utf8' })
+    const binary = resolveBinary(ctx)
+    const result = binary.endsWith('eel.js')
+        ? spawnSync(process.execPath, [binary, ...args], { encoding: 'utf8' })
+        : spawnSync(binary, args, { encoding: 'utf8' })
     if (
         (result.error as NodeJS.ErrnoException | undefined)?.code === 'ENOENT'
     ) {
