@@ -18,6 +18,7 @@ import type { MermaidConfig } from 'mermaid'
 import type { DiagramRenderer, RenderContext } from '@/types/renderer'
 import { graphvizRenderer } from './renderers/graphviz'
 import { writeMermaidV13 } from './renderers/mermaid-v13'
+import { writeEel } from './renderers/eel'
 
 dotenv.config() // Load the environment variables
 
@@ -794,6 +795,18 @@ const mermaidV13Renderer: DiagramRenderer = {
 }
 
 /**
+ * Mermaid syntax and notation, drawn by the standalone eel binary. Shares
+ * `renderDml` with the mermaid renderer, so the diagram source is identical.
+ */
+const eelRenderer: DiagramRenderer = {
+    name: 'eel',
+    extensions: ['.md', '.mmd', '.svg', '.png', '.excalidraw'],
+    sourceExtension: '.mmd',
+    source: renderDml,
+    write: (mermaid, ctx) => writeEel(mermaid, ctx),
+}
+
+/**
  * Every renderer the `renderer` generator option accepts.
  *
  * To add one: write a module under `src/renderers/` exporting a
@@ -805,4 +818,5 @@ const renderers: Record<string, DiagramRenderer> = {
     mermaid: mermaidRenderer,
     graphviz: graphvizRenderer,
     'mermaid-v13': mermaidV13Renderer,
+    eel: eelRenderer,
 }
