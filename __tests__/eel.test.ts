@@ -51,17 +51,43 @@ describe('eel renderer', () => {
         expect(resolveBinary(ctx('x.svg'))).toBe('eel')
     })
 
-    it('finds the binary of an installed @keonik/eel after eelPath and EEL_PATH', () => {
-        const exe = process.platform === 'win32' ? 'eel.cmd' : 'eel'
-        const bin = path.join(tmpDir, 'node_modules', '.bin', exe)
-        fs.mkdirSync(path.dirname(bin), { recursive: true })
-        fs.writeFileSync(bin, '')
+    it('finds an installed @keonik/eel after eelPath and EEL_PATH, before PATH', () => {
+        const pkgDir = path.join(tmpDir, 'node_modules', '@keonik', 'eel')
+        const launcher = path.join(pkgDir, 'bin', 'eel.js')
+        fs.mkdirSync(path.dirname(launcher), { recursive: true })
+        fs.writeFileSync(
+            path.join(pkgDir, 'package.json'),
+            JSON.stringify({ name: '@keonik/eel', version: '0.0.0' })
+        )
+        fs.writeFileSync(launcher, '')
         vi.spyOn(process, 'cwd').mockReturnValue(tmpDir)
-        expect(resolveBinary(ctx('x.svg'))).toBe(bin)
+        expect(fs.realpathSync(resolveBinary(ctx('x.svg')))).toBe(
+            fs.realpathSync(launcher)
+        )
         process.env.EEL_PATH = '/b'
         expect(resolveBinary(ctx('x.svg'))).toBe('/b')
         expect(resolveBinary(ctx('x.svg', { eelPath: '/a' }))).toBe('/a')
     })
+
+    it.skipIf(process.platform === 'win32')(
+        'runs the installed package launcher through node',
+        () => {
+            const pkgDir = path.join(tmpDir, 'node_modules', '@keonik', 'eel')
+            fs.mkdirSync(path.join(pkgDir, 'bin'), { recursive: true })
+            fs.writeFileSync(
+                path.join(pkgDir, 'package.json'),
+                JSON.stringify({ name: '@keonik/eel', version: '0.0.0' })
+            )
+            fs.writeFileSync(
+                path.join(pkgDir, 'bin', 'eel.js'),
+                `require('node:fs').copyFileSync(process.argv[2], process.argv[4])`
+            )
+            vi.spyOn(process, 'cwd').mockReturnValue(tmpDir)
+            const output = path.join(tmpDir, 'erd.svg')
+            writeEel(diagram, ctx(output))
+            expect(fs.readFileSync(output, 'utf8')).toBe(diagram)
+        }
+    )
 
     it('explains how to install the binary when it is missing', () => {
         expect(() =>
@@ -71,7 +97,7 @@ describe('eel renderer', () => {
                     eelPath: path.join(tmpDir, 'nope'),
                 })
             )
-        ).toThrow(/could not find the `eel` binary/)
+        ).toThrow(/npm i -D @keonik\/eel/)
     })
 
     it.skipIf(process.platform === 'win32')(
