@@ -1,8 +1,9 @@
 import os from 'node:os'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
     test: {
+        exclude: [...configDefaults.exclude, 'scripts/**'],
         setupFiles: ['./vitest.setup.mjs'],
         globalSetup: ['./vitest.global-setup.mjs'],
         coverage: {

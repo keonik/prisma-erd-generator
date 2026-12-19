@@ -11,12 +11,10 @@ test('space removal in mapped field names', async () => {
     const svgContent = child_process
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
-    // did the model get added
     expect(svgContent).toContain('orders')
     expect(svgContent).toContain('customers')
     expect(svgContent).toContain('employees')
     expect(svgContent).toContain('stores')
-    // did the field mapped names get added
     expect(svgContent).toContain('customer_id')
     expect(svgContent).toContain('store_id')
     expect(svgContent).toContain('employee_id')

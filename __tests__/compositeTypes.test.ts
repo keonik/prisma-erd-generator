@@ -9,14 +9,12 @@ test('composite-types.prisma', async () => {
         'prisma generate --schema ./prisma/composite-types.prisma'
     )
     const listFile = child_process.execSync(`ls -la ${folderName}/${fileName}`)
-    // did it generate a file
     expect(listFile.toString()).toContain(fileName)
 
     const svgAsString = child_process
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
 
-    // did it generate a file with the correct content
     expect(svgAsString).toContain('<svg')
     expect(svgAsString).toContain('Product')
     expect(svgAsString).toContain('Photo')

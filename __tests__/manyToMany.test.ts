@@ -9,14 +9,12 @@ test('many-to-many.prisma', async () => {
         'prisma generate --schema ./prisma/many-to-many.prisma'
     )
     const listFile = child_process.execSync(`ls -la ${folderName}/${fileName}`)
-    // did it generate a file
     expect(listFile.toString()).toContain(fileName)
 
     const svgAsString = child_process
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
 
-    // did it generate a file with the correct content
     expect(svgAsString).toContain('<svg')
     expect(svgAsString).toContain('Booking')
     expect(svgAsString).toContain('Event')

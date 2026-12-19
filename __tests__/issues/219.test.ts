@@ -12,7 +12,6 @@ test('issue 219: unnecessary many-to-many relation lines', async () => {
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
 
-    // Verify both models are present
     expect(svgContent).toContain('Schedule')
     expect(svgContent).toContain('DailySchedule')
 
@@ -33,12 +32,9 @@ test('issue 219: unnecessary many-to-many relation lines', async () => {
         svgContent.match(/marker-end="url\(#[^"]*onlyOneEnd[^"]*\)"/g) || []
     ).length
 
-    // We should have exactly one one-to-many relationship
-    expect(zeroOrMoreStartUsages).toBe(1) // One }o marker on DailySchedule side
-    expect(onlyOneEndUsages).toBe(1) // One || marker on Schedule side
+    expect(zeroOrMoreStartUsages).toBe(1)
+    expect(onlyOneEndUsages).toBe(1)
 
-    // Count the number of relationship paths in the SVG
-    // There should be exactly ONE relationship line, not two
     const relationshipPaths = (
         svgContent.match(/class="[^"]*relationshipLine[^"]*"/g) || []
     ).length
