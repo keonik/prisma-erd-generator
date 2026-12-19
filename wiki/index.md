@@ -11,6 +11,10 @@ Agent memory for this repo: short, interlinked pages that future sessions read b
 - [Releases go through changesets](decision-release-flow.md): changeset per PR, `skip-changeset` label, OIDC publish, never an empty changeset.
 - [The browser is optional](decision-optional-browser.md): mermaid CLI and Chromium became optional peers in 3.0; browser-free renderers since.
 - [Supported Prisma versions](decision-prisma-support.md): 5 to 7 tested at each major's floor; Prisma 8 is blocked.
+- [Graphviz renderer](decision-graphviz-renderer.md): browser-free, SVG and DOT only, splines edges.
+- [Build and bundling](decision-build-and-bundling.md): variable-specifier imports and `__dirname` under tsup's iife build.
+- [Test harness](decision-test-harness.md): worker caps, per-worker directories, owned Prisma installs.
+- [Generate pipeline details](decision-generate-pipeline.md): DMMF over engines, schema-text indexes and views, Windows binary search.
 
 ## Recurring problems
 

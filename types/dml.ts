@@ -59,9 +59,7 @@ export interface DMLField {
     relationOnDelete?: string
     relationToFields?: unknown[]
     default?: unknown
-    /** `/// comment` above the field in the prisma schema */
     documentation?: string
-    /** set by `markIndexedFields`: covered by an `@@index` or `@@unique` */
     isIndexed?: boolean
 }
 

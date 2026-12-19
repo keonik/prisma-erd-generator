@@ -13,13 +13,6 @@ export const versionsUnderTest = () =>
 export const prismaInstallDir = (version) =>
     path.join(rootDir, 'tmp', 'prisma-cli', `v${version.replace(/[.]/g, '_')}`)
 
-/**
- * Path to an installed Prisma CLI entrypoint.
- *
- * Read from the package's own `bin` field rather than hardcoded: Prisma 5-7
- * ship it at `build/index.js` and Prisma 8 moved it to `dist/prisma.js`, so a
- * literal path silently breaks on the next major.
- */
 export const prismaBinary = (version) => {
     const pkgDir = path.join(
         prismaInstallDir(version),
@@ -36,20 +29,6 @@ export const prismaBinary = (version) => {
     return path.join(pkgDir, bin)
 }
 
-/**
- * Installs each Prisma version under test into its own directory.
- *
- * The tests used to invoke `bunx prisma@<version>`, but bunx keeps ONE cache
- * directory per package@version and will re-resolve into it at will — moving
- * the existing tree aside to `.old-<hash>` and rebuilding. When several vitest
- * workers invoke the same version at once, the ones reading it get
- * `ENOENT ... /node_modules/prisma` or `could not determine executable to run`
- * partway through. Warming the cache first is not enough, because the
- * re-resolution can happen later.
- *
- * A directory we own has no such behaviour: installed once, never rewritten,
- * safe for any number of concurrent readers.
- */
 export default function installPrismaVersions() {
     for (const version of versionsUnderTest()) {
         const dir = prismaInstallDir(version)
@@ -84,9 +63,6 @@ export default function installPrismaVersions() {
         }
     }
 
-    // Runs once after every worker has finished. Cleaning these here rather
-    // than from each worker's exit handler is what keeps one worker from
-    // deleting directories another is still using.
     return () => {
         fs.rmSync(path.join(rootDir, 'tmp', 'vitest'), {
             recursive: true,

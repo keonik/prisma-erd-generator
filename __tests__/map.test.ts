@@ -82,7 +82,6 @@ test('@map', async () => {
 })
 
 test('@map does not rename a field whose name is a suffix of another field', async () => {
-    // Regression for #288: `id` must not pick up the @map value of `user_id`.
     const dmlModels: DMLModel[] = [
         {
             dbName: null,

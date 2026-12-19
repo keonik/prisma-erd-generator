@@ -124,7 +124,6 @@ const render = async (
         },
         otherGenerators: [],
         schemaPath: 'schema.prisma',
-        // the renderer mutates field names in place, so hand it a fresh copy
         dmmf: { datamodel: JSON.parse(JSON.stringify(dmmfDatamodel)) },
         datasources: [],
         datamodel,
@@ -170,8 +169,6 @@ describe('usePrismaNames', () => {
         const dbNames = await render('db-relations.md')
 
         expect(dbNames).toContain('"posts" }o--|| "users"')
-        // the enum block renders as `roles`, so the relation has to say `roles`
-        // too, otherwise mermaid draws an extra empty `Role` node
         expect(dbNames).toContain('"users" |o--|| "roles"')
         expect(dbNames).not.toContain('"Role"')
 

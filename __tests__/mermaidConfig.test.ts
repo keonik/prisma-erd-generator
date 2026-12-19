@@ -13,7 +13,6 @@ beforeAll(() => {
     fs.rmSync(tmpDir, { recursive: true, force: true })
     fs.mkdirSync(tmpDir, { recursive: true })
 
-    // the shape the README and example-mermaid-config.js document
     fs.writeFileSync(
         cjsConfigPath,
         'module.exports = { er: { useMaxWidth: false } }\n'
@@ -50,9 +49,6 @@ test('a commonjs mermaidConfig is applied, not buried under `default`', () => {
 
     const svg = fs.readFileSync(outputFile, 'utf8')
 
-    // useMaxWidth: false makes mermaid emit absolute dimensions. If the config
-    // were ignored the default (true) would give width="100%" + a max-width
-    // style, which is also what stops Inkscape rendering the file (#245).
     expect(svg).toMatch(/width="\d/)
     expect(svg).toMatch(/height="\d/)
     expect(svg).not.toContain('width="100%"')

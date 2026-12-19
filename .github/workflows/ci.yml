@@ -20,6 +20,8 @@ jobs:
         run: bun run lint
       - name: Check formatting
         run: bun run format:check
+      - name: Check ADR governs globs
+        run: bun run adrs --check
       - name: Comment ratchet tests
         run: bun run test:scripts
 

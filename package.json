@@ -28,6 +28,7 @@
     "dev": "tsup src --watch",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
+    "adrs": "bun scripts/adrs.ts",
     "comments:baseline": "bun scripts/comment-baseline.ts",
     "test:scripts": "bun test scripts",
     "format": "oxfmt",

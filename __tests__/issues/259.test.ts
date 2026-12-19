@@ -6,17 +6,6 @@ import generate from '../../src/generate'
 
 const tmpDir = path.join(__dirname, 'tmp-259')
 
-/**
- * issue 259: ULID ids
- *
- * The renderer never reads `field.default`, so an id renders from its scalar
- * type and `isId` regardless of which function produced it. This pins that
- * down for every generated-id function Prisma offers, so a future change that
- * starts special-casing defaults can't silently drop support for one.
- *
- * Kept off the schema-driven e2e harness on purpose: `ulid()` only exists from
- * Prisma 6 on, and CI runs the suite against 5.22 as well.
- */
 const ID_FUNCTIONS = [
     { fn: 'ulid', type: 'String' },
     { fn: 'cuid', type: 'String' },

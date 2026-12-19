@@ -1,26 +1,10 @@
-/**
- * Makes a Mermaid v13 SVG readable by anything that is not a browser.
- *
- * v13 styles its SVG with CSS custom properties declared on the root element
- * (`--_mb`, `--_l`, ...) and derives text colours with relative-colour syntax
- * (`color(from ... srgb-linear ...)`, `hsl(from ...)`). Browsers resolve all of
- * that; resvg, librsvg, Inkscape and ImageMagick resolve none of it, and draw
- * missing edges and solid black labels instead.
- *
- * This resolves every `var()` against the root declarations and evaluates every
- * relative colour to a hex value, so the output is plain presentation
- * attributes. It is only ever fed v13's own output, not arbitrary SVG.
- */
-
 type Rgb = [number, number, number]
 
-/** v13's output is machine-written, so a missing piece is a bug, not input */
 function must<T>(value: T | undefined, what: string): T {
     if (value === undefined) throw new Error(`malformed colour: ${what}`)
     return value
 }
 
-/** `;` inside an entity (`&quot;`) is not a declaration separator */
 const ENTITY_TAIL = /&#?\w+$/
 
 function splitTop(source: string, separator: string): string[] {
@@ -60,7 +44,6 @@ function splitWhitespace(source: string): string[] {
     return parts
 }
 
-/** index of the `)` that closes the `(` at `open` */
 function matchParen(source: string, open: number): number {
     let depth = 0
     for (let index = open; index < source.length; index++) {
@@ -107,11 +90,6 @@ const ALLOWED_IDENTIFIERS = new Set([
     'e',
 ])
 
-/**
- * Evaluates one channel expression such as `clamp(0, l + 75, 100)` or
- * `calc(1 + -0.87*r)`. The input is whitelisted to numbers, operators and the
- * channel keywords before it reaches `Function`.
- */
 function evaluateChannel(expression: string, channels: Channels): number {
     const source = expression
         .trim()
@@ -193,7 +171,7 @@ function parseColor(value: string): Rgb {
             color.indexOf('(') + 1,
             color.lastIndexOf(')')
         )
-        const parts = splitWhitespace(inner) // from BASE space c1 c2 c3 [/ a]
+        const parts = splitWhitespace(inner)
         const base = parseColor(must(parts[1], value))
         const space = must(parts[2], value)
         const slash = parts.indexOf('/')
@@ -234,7 +212,6 @@ function parseColor(value: string): Rgb {
 
 export interface FlattenedSvg {
     svg: string
-    /** the diagram's own background colour, so a raster can match it */
     background: string
 }
 
@@ -289,7 +266,6 @@ export function flattenSvg(svg: string): FlattenedSvg {
         out = out.split(expression).join(cache.get(expression) as string)
     }
 
-    // 4. the custom properties are spent, and resvg has no CSS drop-shadow
     out = out.replace(
         /(<svg[^>]*?\sstyle=")([^"]*)(")/,
         (_match, open: string, style: string, close: string) =>

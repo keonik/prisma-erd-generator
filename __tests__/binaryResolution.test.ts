@@ -21,7 +21,6 @@ describe('mermaid CLI binary resolution', () => {
         const candidates = binaryCandidates('/somewhere/mmdc')
 
         if (isWindows) {
-            // bun writes only `mmdc.exe`; npm and pnpm write `mmdc` + `mmdc.cmd`
             expect(candidates).toEqual([
                 '/somewhere/mmdc',
                 '/somewhere/mmdc.cmd',
@@ -50,8 +49,6 @@ describe('mermaid CLI binary resolution', () => {
             const shimBase = path.join(tmpDir, 'cmdonly')
             fs.writeFileSync(`${shimBase}.cmd`, '')
 
-            // this is the bun-on-Windows layout that used to report
-            // "could not find the mermaid CLI (mmdc)" despite a working install
             expect(resolveBinary(shimBase)).toBe(`${shimBase}.cmd`)
         }
     )

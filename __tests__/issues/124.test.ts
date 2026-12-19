@@ -14,8 +14,6 @@ test('Zero to many relationship', async () => {
     expect(svgContent).toContain('Post')
     expect(svgContent).toContain('User')
 
-    // Post.author is optional (zero or one User per Post) → zeroOrOneEnd
-    // User.posts is a list (zero or more Posts per User) → zeroOrMoreStart
     expect(svgContent).toContain('author')
     expect(svgContent).toContain(
         'marker-start="url(#my-svg_er-zeroOrMoreStart)"'

@@ -108,7 +108,6 @@ describe('renderDot', () => {
             .split('\n')
             .filter((line) => line.includes('->') && line.includes('"Post"'))
 
-        // User.posts and Post.author describe the same relationship
         expect(relationEdges).toHaveLength(1)
     })
 
@@ -205,7 +204,6 @@ model Post {
 
         const svg = fs.readFileSync(output, 'utf8')
         expect(svg).toContain('<svg')
-        // plain text, never a foreignObject — the whole point of this path
         expect(svg).toContain('<text')
         expect(svg).not.toContain('foreignObject')
     })

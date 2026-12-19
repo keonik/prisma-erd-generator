@@ -14,7 +14,6 @@ test('id not override before key name', async () => {
     expect(svgContent).toContain('User')
     expect(svgContent).toContain('UserSetting')
 
-    // plain <text>/<tspan>, not a <foreignObject> HTML label — see #245
     expect(svgContent).toMatch(/<tspan[^>]*>id<\/tspan>/)
 
     expect(svgContent).toMatch(/<tspan[^>]*>user_id<\/tspan>/)

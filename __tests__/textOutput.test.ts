@@ -109,8 +109,6 @@ describe('browser-free text output', () => {
     })
 
     it('keeps the mermaid CLI out of the required install', () => {
-        // .md / .mmd never shell out to mmdc, so a plain install must not drag
-        // in the CLI and its headless Chromium — see #293 / #176
         expect(packageJson.dependencies).not.toHaveProperty(
             '@mermaid-js/mermaid-cli'
         )

@@ -15,15 +15,6 @@ test('issue 219: unnecessary many-to-many relation lines', async () => {
     expect(svgContent).toContain('Schedule')
     expect(svgContent).toContain('DailySchedule')
 
-    // The key issue: we should NOT have a many-to-many relationship line (o{--}o)
-    // between Schedule and DailySchedule. This is a one-to-many relationship.
-
-    // For a one-to-many relationship like DailySchedule }o--|| Schedule:
-    // - DailySchedule side: zeroOrMoreStart (}o) - many DailySchedules per Schedule
-    // - Schedule side: onlyOneEnd (||) - one Schedule per DailySchedule
-
-    // Check that we have the correct one-to-many markers (count usages, not definitions)
-    // marker-start="url(#...)" indicates actual usage
     const zeroOrMoreStartUsages = (
         svgContent.match(/marker-start="url\(#[^"]*zeroOrMoreStart[^"]*\)"/g) ||
         []

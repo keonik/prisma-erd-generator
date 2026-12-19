@@ -4,21 +4,11 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import type { RenderContext } from '@/types/renderer'
 
-/**
- * eel renderer: Mermaid syntax in, a standalone ~3 MB binary draws it.
- * No Node engine, no Puppeteer, no Chromium. https://github.com/keonik/eel
- */
-
 const missingMessage = `prisma-erd-generator: the eel renderer could not find the \`eel\` binary.
 Install it with \`npm i -D @keonik/eel\`, \`cargo install eel\`, or a release binary from
 https://github.com/keonik/eel/releases (on your PATH), or point at it with \`eelPath = "/path/to/eel"\` in the generator block
 (the EEL_PATH environment variable works too).`
 
-/**
- * The launcher of an installed `@keonik/eel` package, if the project has one.
- * The package ships `bin/eel.js`, which runs (and on first use downloads) the
- * native binary, so it is run through node.
- */
 const installedLauncher = (): string | undefined => {
     try {
         const pkg = createRequire(path.join(process.cwd(), 'noop.js')).resolve(
@@ -29,11 +19,9 @@ const installedLauncher = (): string | undefined => {
     } catch {}
 }
 
-/** eelPath option, EEL_PATH, an installed @keonik/eel, then `eel` on PATH */
 export const resolveBinary = (ctx: RenderContext): string =>
     ctx.config.eelPath || process.env.EEL_PATH || installedLauncher() || 'eel'
 
-/** eel's theme names match mermaid's four built-ins */
 const themeArgs = (theme: string): string[] =>
     ['default', 'forest', 'dark', 'neutral'].includes(theme)
         ? ['--theme', theme]
@@ -42,7 +30,6 @@ const themeArgs = (theme: string): string[] =>
 export function writeEel(mermaid: string, ctx: RenderContext): void {
     const { output } = ctx
 
-    // Text output needs no engine at all.
     if (output.endsWith('.md')) {
         return fs.writeFileSync(output, `\`\`\`mermaid\n${mermaid}\`\`\`\n`)
     }

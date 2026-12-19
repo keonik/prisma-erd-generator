@@ -13,6 +13,5 @@ test('Support unique names. Starting issue https://github.com/keonik/prisma-erd-
         .toString()
     expect(svgContent).toContain('[Production$My Table]')
 
-    // plain <text>/<tspan>, not a <foreignObject> HTML label — see #245
     expect(svgContent).toMatch(/<tspan[^>]*>id<\/tspan>/)
 })

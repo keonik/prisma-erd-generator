@@ -11,6 +11,5 @@ test('setting mmdcPath works', async () => {
         .toString()
     expect(svgContent).toContain('users')
 
-    // plain <text>/<tspan>, not a <foreignObject> HTML label — see #245
     expect(svgContent).toMatch(/<tspan[^>]*>id<\/tspan>/)
 })

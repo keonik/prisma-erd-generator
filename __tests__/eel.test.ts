@@ -143,7 +143,6 @@ describe('eel renderer', () => {
         }
     )
 
-    // end to end, only when a real binary is available
     const real = process.env.EEL_PATH_FOR_TESTS
     it.skipIf(!real)('draws an SVG and a PNG with the real binary', () => {
         for (const ext of ['svg', 'png']) {
