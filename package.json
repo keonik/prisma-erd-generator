@@ -28,6 +28,8 @@
     "dev": "tsup src --watch",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
+    "comments:baseline": "bun scripts/comment-baseline.ts",
+    "test:scripts": "bun test scripts",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest --config vitest.config.mts",
