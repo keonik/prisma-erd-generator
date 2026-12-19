@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version-file: .bun-version
       # NOTE: deliberately no `registry-url` here. setup-node's registry-url
       # writes an .npmrc with `_authToken=${NODE_AUTH_TOKEN}`, and npm prefers
       # that (now empty) token over OIDC. Omitting it lets trusted publishing
