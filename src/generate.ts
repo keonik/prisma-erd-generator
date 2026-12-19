@@ -20,7 +20,7 @@ import { graphvizRenderer } from './renderers/graphviz'
 import { writeMermaidV13 } from './renderers/mermaid-v13'
 import { writeEel } from './renderers/eel'
 
-dotenv.config() // Load the environment variables
+dotenv.config()
 
 // Mermaid attribute comments are double-quoted single-line strings, so a `///`
 // comment has to lose its own quotes and line breaks to survive the round trip.
@@ -48,15 +48,12 @@ function renderDml(dml: DML, options?: DMLRendererOptions) {
     const displayName = (entity: { name: string; dbName?: string | null }) =>
         usePrismaNames ? entity.name : entity.dbName || entity.name
 
-    // Combine Models and Types as they are pretty similar
-    // If ignoreViews is enabled, exclude views from the models
     let models = dml.models
     if (ignoreViews && dml.views) {
         const viewNames = new Set(dml.views.map((v) => v.name))
         models = models.filter((m) => !viewNames.has(m.name))
     }
 
-    // Filter out models matching ignore patterns
     if (ignorePattern.length > 0) {
         models = models.filter(
             (m) => !matchesIgnorePattern(m.name, ignorePattern)
@@ -161,7 +158,6 @@ ${
             const otherSide = `"${
                 otherEntity ? displayName(otherEntity) : field.type
             }"`
-            // normal relations
             if (
                 (field.relationFromFields &&
                     field.relationFromFields.length > 0) ||
@@ -195,14 +191,11 @@ ${
                 }
 
                 relationships += `    ${thisSide} ${thisSideMultiplicity}--${otherSideMultiplicity} ${otherSide} : "${relationshipName}"\n`
-            }
-            // many to many
-            else if (
+            } else if (
                 modellikes.find(
                     (m) => m.name === field.type || m.dbName === field.type
                 ) &&
                 field.relationFromFields?.length === 0
-                // && field.relationToFields?.length
             ) {
                 // Only render many-to-many once: from the first model in order
                 const otherModel = modellikes.find(
@@ -232,13 +225,10 @@ ${
             } else if (field.kind === 'object') {
                 const otherSideCompositeType = dml.types.find(
                     (model) =>
-                        model.name
-                            .replace(/^_/, 'z_') // replace leading underscores
-                            .replace(/\s/g, '') === field.type // remove spaces
+                        model.name.replace(/^_/, 'z_').replace(/\s/g, '') ===
+                        field.type
                 )
                 if (otherSideCompositeType) {
-                    // most logic here is a copy/paste from the normal relation logic
-                    // TODO extract and reuse
                     let thisSideMultiplicity = '||'
                     if (field.isList) {
                         thisSideMultiplicity = '}o'
@@ -385,11 +375,10 @@ export const markIndexedFields = (
  *   "Session" matches exactly "Session"
  */
 export const patternToRegex = (pattern: string): RegExp => {
-    // Escape special regex characters except * and ?
     const escaped = pattern
         .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*/g, '.*') // * = any characters
-        .replace(/\?/g, '.') // ? = single character
+        .replace(/\*/g, '.*')
+        .replace(/\?/g, '.')
 
     return new RegExp(`^${escaped}$`)
 }
@@ -477,8 +466,8 @@ export const mapPrismaToDb = (dmlModels: DMLModel[]) => {
             fields: model.fields.map((field) => {
                 if (field.dbName) {
                     field.name = field.dbName
-                        .replace(/^_/, 'z_') // replace leading underscores
-                        .replace(/\s/g, '') // remove spaces
+                        .replace(/^_/, 'z_')
+                        .replace(/\s/g, '')
                 }
 
                 return field
@@ -545,12 +534,10 @@ export default async (options: GeneratorOptions) => {
         // prisma names, so this has to happen before @map rewrites them below
         dml.models = markIndexedFields(dml.models, options.datamodel)
 
-        // updating dml to map to db table and column names (@map && @@map)
         if (!usePrismaNames) {
             dml.models = mapPrismaToDb(dml.models)
         }
 
-        // default types to empty array
         if (!dml.types) {
             dml.types = []
         }
@@ -683,7 +670,6 @@ const mermaidRenderer: DiagramRenderer = {
             if (debug) {
                 console.log('imported mermaid config: ', importedMermaidConfig)
             }
-            // merge default config with imported config
             mermaidConfig = {
                 ...defaultMermaidConfig,
                 ...importedMermaidConfig,
@@ -712,7 +698,6 @@ const mermaidRenderer: DiagramRenderer = {
             mermaidCliNodePath = resolved
         }
 
-        // Generator option to adjust puppeteer
         let puppeteerConfig = config.puppeteerConfig
         if (puppeteerConfig && !fs.existsSync(puppeteerConfig)) {
             throw new Error(
@@ -720,7 +705,6 @@ const mermaidRenderer: DiagramRenderer = {
             )
         }
 
-        // if no config is provided, use a default
         if (!puppeteerConfig) {
             // Referencing default mermaid-js puppeteer-config.json
             // https://github.com/mermaid-js/mermaid-cli/blob/master/puppeteer-config.json
@@ -772,7 +756,6 @@ const mermaidRenderer: DiagramRenderer = {
             console.log('mermaid command: ', mermaidCommand)
         child_process.execSync(mermaidCommand)
 
-        // throw error if file was not created
         if (!fs.existsSync(output)) {
             throw new Error(
                 `Issue generating ER Diagram. Expected ${output} to be created`

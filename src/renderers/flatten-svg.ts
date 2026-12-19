@@ -239,7 +239,6 @@ export interface FlattenedSvg {
 }
 
 export function flattenSvg(svg: string): FlattenedSvg {
-    // 1. custom properties declared on the root <svg>
     const rootStart = svg.indexOf('<svg')
     const rootEnd = svg.indexOf('>', rootStart)
     const rootStyle = svg.slice(rootStart, rootEnd).match(/\sstyle="([^"]*)"/)
@@ -254,7 +253,6 @@ export function flattenSvg(svg: string): FlattenedSvg {
         }
     }
 
-    // 2. var(--x, fallback), nested and chained
     const resolveVars = (value: string, depth = 0): string => {
         if (depth > 20) throw new Error('var() reference cycle in SVG')
         let result = value
@@ -279,7 +277,6 @@ export function flattenSvg(svg: string): FlattenedSvg {
         (_match, value: string) => `="${resolveVars(value)}"`
     )
 
-    // 3. relative colours, each distinct expression evaluated once
     const cache = new Map<string, string>()
     for (let guard = 0; guard < 10_000; guard++) {
         const start = out.search(/(?:color|hsl)\(from/)

@@ -26,8 +26,6 @@ export interface DMLRendererOptions {
     showIndexes?: boolean
 }
 
-// Copy paste of the DMLModel
-// TODO Adapt to real type of composite types - and then make them concat-?enable unknownway
 export interface DMLType {
     name: string
     isEmbedded: boolean

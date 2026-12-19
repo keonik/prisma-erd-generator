@@ -69,3 +69,7 @@ npm run test --t many
 ## Publishing
 
 Repository maintainers can use `npm run release` to publish a new version.
+
+## Comments
+
+No new comments. A reason goes in a name, a test name, an ADR or a `wiki/decision-*.md` page. `bun run lint` fails when a file has more comments than `comment-baseline.json` allows, and when it has fewer (a stale baseline): run `bun run comments:baseline` to lower it. A renamed file carries its baseline entry by hand.

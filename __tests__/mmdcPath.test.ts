@@ -9,10 +9,8 @@ test('setting mmdcPath works', async () => {
     const svgContent = child_process
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
-    // did the model get added
     expect(svgContent).toContain('users')
 
-    // User has id
     // plain <text>/<tspan>, not a <foreignObject> HTML label — see #245
     expect(svgContent).toMatch(/<tspan[^>]*>id<\/tspan>/)
 })
