@@ -9,6 +9,7 @@ const run = Bun.spawnSync(
         process.execPath,
         'test',
         `--parallel=${workers}`,
+        '--timeout=120000',
         '__tests__',
         ...process.argv.slice(2),
     ],

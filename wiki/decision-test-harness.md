@@ -9,7 +9,7 @@ date: 2026-12-19
 
 Recorded 2026-12-19 from comments removed in PR #356 (`vitest.config.mts`, `vitest.setup.mjs`, `vitest.global-setup.mjs` (now `scripts/run-tests.ts`, `test.setup.mjs`, `test.global-setup.mjs`), `__tests__/`).
 
-- Multi-version matrix runs take longer because every test shells out to Prisma, so timeouts are raised.
+- Multi-version matrix runs take longer because every test shells out to Prisma, so the 120 s test timeout is passed on the command line (`scripts/run-tests.ts`); bun's 5 s default fails the generate tests.
 - Every test file shells out to `prisma generate`, and most then launch a headless Chromium through mmdc. One worker per core thrashes a developer machine (16 cores = 16 browsers) and times out; CI only escaped it by having 2 to 4 cores. Four workers (`bun test --parallel=4`) hide the I/O wait.
 - Windows gets one worker (`scripts/run-tests.ts`): under vitest it intermittently failed the whole run with a worker-RPC timeout even though every test passed. Files already run serially there, so one worker costs no wall-clock.
 - Each worker owns its own temp directory (`tmp/test/w<pid>`, PR #320). Earlier, every worker wrote under one `tmp/test` and deleted it in its exit handler, so the first worker to finish removed schemas from under the others (`Could not load --schema ...: file or directory not found`). The shared parent is cleaned once by `scripts/run-tests.ts` after the run, not by each worker; `prisma/debug` is shared the same way.
