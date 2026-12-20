@@ -1,5 +1,4 @@
 {
-  "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "useTabs": false,
   "tabWidth": 4,
   "printWidth": 80,

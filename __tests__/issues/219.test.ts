@@ -1,5 +1,5 @@
 import * as child_process from 'node:child_process'
-import { test, expect } from 'vitest'
+import { test, expect } from 'bun:test'
 
 test('issue 219: unnecessary many-to-many relation lines', async () => {
     const fileName = '219.svg'

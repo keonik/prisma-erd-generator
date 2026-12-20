@@ -57,14 +57,16 @@ where the `keonik` is your github username and the `code` is your contribution t
 ## Testing
 
 ```
-npm run test
+bun run test
 ```
 
-Run only tests with string `many`:
+Run only tests whose name contains `many`:
 
 ```
-npm run test --t many
+bun run test -t many
 ```
+
+Lint, format and type checks use Bun's own tools: `bun run lint`, `bun run format:check`, `bun run check`.
 
 ## Publishing
 

@@ -1,5 +1,5 @@
 import * as child_process from 'node:child_process'
-import { test, expect } from 'vitest'
+import { test, expect } from 'bun:test'
 
 test('Support unique names. Starting issue https://github.com/keonik/prisma-erd-generator/issues/127', async () => {
     const fileName = 'unique-names.svg'

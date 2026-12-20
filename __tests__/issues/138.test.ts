@@ -1,5 +1,5 @@
 import * as child_process from 'node:child_process'
-import { test, expect } from 'vitest'
+import { test, expect } from 'bun:test'
 
 test('id not override before key name', async () => {
     const fileName = '138.svg'

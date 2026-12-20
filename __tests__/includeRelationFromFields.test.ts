@@ -1,5 +1,5 @@
 import * as child_process from 'node:child_process'
-import { test, expect } from 'vitest'
+import { test, expect } from 'bun:test'
 
 test('include-relation-from-fields.prisma', async () => {
     const fileName = 'includeRelationFromFields.svg'

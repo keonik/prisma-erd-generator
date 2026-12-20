@@ -1,5 +1,5 @@
 import * as child_process from 'node:child_process'
-import { test, expect } from 'vitest'
+import { test, expect } from 'bun:test'
 
 test('schema.prisma', async () => {
     child_process.execSync('rm -f ERD.svg')

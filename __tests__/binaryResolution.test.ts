@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import { binaryCandidates, resolveBinary } from '../src/generate'
 
 const tmpDir = path.join(__dirname, 'tmp-binary-resolution')

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { flattenSvg } from '../src/renderers/flatten-svg'
 
 const svg = (rootStyle: string, body = '') =>

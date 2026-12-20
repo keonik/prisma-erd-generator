@@ -1,0 +1,3 @@
+[test]
+preload = ["./test.setup.mjs"]
+timeout = 120000
