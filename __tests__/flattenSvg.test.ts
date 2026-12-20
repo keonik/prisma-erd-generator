@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { flattenSvg } from '../src/renderers/flatten-svg'
 
-// What mermaid v13 emits, reduced: custom properties on the root, consumed by
-// presentation attributes further down.
 const svg = (rootStyle: string, body = '') =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" style="${rootStyle}">${body}</svg>`
 
@@ -36,8 +34,6 @@ describe('flattenSvg', () => {
         ).toThrow(/cycle/)
     })
 
-    // Contrast colour: white-ish text on a dark fill, dark navy on a light one.
-    // These expressions are copied from v13's own output.
     const contrast = (base: string) =>
         `color(from color(from ${base} srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.217316)*1e9,1) 0 0 / 1) srgb calc(1 + -0.878431*r) calc(1 + -0.866667*r) calc(1 + -0.74902*r))`
 
@@ -61,7 +57,6 @@ describe('flattenSvg', () => {
             )
         )
 
-        // lightness 40% + 75 clamps to 100%, which is white at any hue
         expect(out).toContain('fill="#ffffff"')
     })
 
@@ -78,8 +73,6 @@ describe('flattenSvg', () => {
     })
 
     it('handles more distinct and repeated colour expressions than any fixed cap', () => {
-        // a forest-theme diagram has 300+ of these; an early prototype stopped
-        // at 200 and left the rest unresolved, drawing black boxes
         const body = Array.from(
             { length: 400 },
             (_, i) =>
@@ -92,8 +85,6 @@ describe('flattenSvg', () => {
     })
 
     it('keeps a font stack with &quot; intact and drops only the custom properties', () => {
-        // `&quot;` contains a `;`; splitting declarations on it used to truncate
-        // the font stack and leave a fragment in the root style
         const { svg: out } = flattenSvg(
             `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" style="max-width:10px;--_ff:var(--x,Arimo, &quot;Liberation Sans&quot;, sans-serif)" font-family="var(--_ff)"></svg>`
         )

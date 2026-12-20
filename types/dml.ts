@@ -26,8 +26,6 @@ export interface DMLRendererOptions {
     showIndexes?: boolean
 }
 
-// Copy paste of the DMLModel
-// TODO Adapt to real type of composite types - and then make them concat-?enable unknownway
 export interface DMLType {
     name: string
     isEmbedded: boolean
@@ -61,9 +59,7 @@ export interface DMLField {
     relationOnDelete?: string
     relationToFields?: unknown[]
     default?: unknown
-    /** `/// comment` above the field in the prisma schema */
     documentation?: string
-    /** set by `markIndexedFields`: covered by an `@@index` or `@@unique` */
     isIndexed?: boolean
 }
 

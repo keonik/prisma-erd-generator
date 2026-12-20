@@ -11,10 +11,7 @@ test('Support unique names. Starting issue https://github.com/keonik/prisma-erd-
     const svgContent = child_process
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
-    // did the model get added
     expect(svgContent).toContain('[Production$My Table]')
 
-    // User has id
-    // plain <text>/<tspan>, not a <foreignObject> HTML label — see #245
     expect(svgContent).toMatch(/<tspan[^>]*>id<\/tspan>/)
 })

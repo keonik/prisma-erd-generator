@@ -25,7 +25,6 @@ const diagram = `erDiagram
   "Post" }o--|| "users" : "author"
 `
 
-// mermaid v13 under an alias: the repo's own `mermaid` is v12, kept for types
 const realDeps: MermaidV13Deps = {
     loadMermaid: async () => (await import('mermaid-v13')).default as never,
     loadResvg: async () => (await import('@resvg/resvg-js')) as never,
@@ -59,9 +58,7 @@ describe('mermaid-v13 renderer', () => {
         const svg = fs.readFileSync(output, 'utf8')
         expect(svg).toContain('<svg')
         expect(svg).toContain('users')
-        // plain <text>, as the mermaid renderer promises (#245)
         expect(svg).not.toContain('foreignObject')
-        // what makes v13's raw SVG unreadable outside a browser
         expect(svg).not.toContain('var(')
         expect(svg).not.toContain('color(from')
         expect(svg).not.toContain('hsl(from')
@@ -139,7 +136,6 @@ describe('mermaid-v13 renderer', () => {
     })
 
     it('finds the older mermaid that this repo itself installs', async () => {
-        // no injected deps: `import("mermaid")` resolves to the dev dependency, v12
         await expect(
             writeMermaidV13(diagram, context(path.join(tmpDir, 'erd.svg')))
         ).rejects.toThrow(/older than 13/)
@@ -168,7 +164,6 @@ describe('mermaid-v13 renderer', () => {
             realDeps
         )
 
-        // dark theme paints the diagram's own background; forest would be white
         const svg = fs.readFileSync(output, 'utf8')
         expect(svg).toContain('#13141f')
     })
@@ -237,7 +232,6 @@ describe('pngZoom', () => {
     })
 
     it('scales a huge diagram down to the pixel budget', () => {
-        // 40k x 16k user units, like a 100-model schema
         const zoom = pngZoom(40_000 * 16_000)
         expect(zoom).toBeLessThan(0.3)
         expect(40_000 * zoom * 16_000 * zoom).toBeLessThanOrEqual(

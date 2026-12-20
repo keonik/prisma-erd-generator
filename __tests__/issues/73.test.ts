@@ -9,9 +9,7 @@ test('space removal in mapped field names', async () => {
     const svgContent = child_process
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
-    // did the model get added
     expect(svgContent).toContain('trips')
-    // Are the spaces removed from fields?
     expect(svgContent).not.toContain('birth year')
     expect(svgContent).not.toContain('end station id')
     expect(svgContent).not.toContain('end station location')
@@ -21,7 +19,6 @@ test('space removal in mapped field names', async () => {
     expect(svgContent).not.toContain('start time')
     expect(svgContent).not.toContain('stop time')
 
-    // Did columns with spaces become unspaced?
     expect(svgContent).toContain('birthyear')
     expect(svgContent).toContain('endstationid')
     expect(svgContent).toContain('endstationlocation')

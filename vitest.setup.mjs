@@ -7,11 +7,6 @@ import { prismaBinary, versionsUnderTest } from './vitest.global-setup.mjs'
 
 const originalExecSync = child_process.execSync
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.')
-// Per worker, not shared. Every worker used to write under one `tmp/vitest`
-// and delete the whole tree in its own exit handler, so the first worker to
-// finish pulled the schemas out from under the ones still running — surfacing
-// as `Could not load --schema ...: file or directory not found`. The shared
-// parent is cleaned once by the global setup's teardown instead.
 const tmpRoot = path.join(rootDir, 'tmp', 'vitest', `w${process.pid}`)
 
 if (process.env.VITEST_DEBUG_SETUP) {
@@ -103,8 +98,6 @@ function runPrismaGenerate(command, options) {
         ? path.resolve(rootDir, schemaMatch[1])
         : path.resolve(rootDir, 'prisma/schema.prisma')
 
-    // single source of truth: the global setup installs exactly these, so a
-    // second copy of the list here would silently drift out of sync
     const versions = versionsUnderTest()
 
     const disableErdMatch = command.match(/DISABLE_ERD=([^\s]+)/)
@@ -124,8 +117,6 @@ function runPrismaGenerate(command, options) {
         if (disableErdMatch?.[1]) {
             baseEnv.DISABLE_ERD = disableErdMatch[1]
         }
-        // invoke the copy installed by the global setup rather than `bunx`,
-        // which shares one mutable cache directory across all workers
         const runCmd = `node "${prismaBinary(
             version
         )}" generate --schema "${tmpSchemaPath}"`
@@ -160,7 +151,5 @@ vi.mock('node:child_process', async () => {
 })
 
 process.on('exit', () => {
-    // only this worker's own directory; `prisma/debug` is shared with the
-    // other workers and is cleaned by the global teardown
     fs.rmSync(tmpRoot, { recursive: true, force: true })
 })

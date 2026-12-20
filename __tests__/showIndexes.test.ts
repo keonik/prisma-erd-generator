@@ -83,7 +83,6 @@ const render = async (
         },
         otherGenerators: [],
         schemaPath: 'schema.prisma',
-        // the renderer mutates fields in place, so hand it a fresh copy
         dmmf: { datamodel: JSON.parse(JSON.stringify(dmmfDatamodel)) },
         datasources: [],
         datamodel,
@@ -158,7 +157,6 @@ describe('showIndexes', () => {
         expect(output).toContain('String email "🔒"')
         expect(output).toContain('Int tenantId "🔍"')
         expect(output).toContain('String bio "🔍"')
-        // members of an @@unique composite are indexed, but not unique alone
         expect(output).toContain('String lastName "🔍"')
     })
 
@@ -174,7 +172,6 @@ describe('showIndexes', () => {
             includeComments: 'true',
         })
 
-        // sigils first, human text last, all inside one quoted comment
         expect(output).toContain('String email "\u{1f512} Login address"')
     })
 

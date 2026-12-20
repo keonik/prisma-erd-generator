@@ -82,7 +82,6 @@ test('@map', async () => {
 })
 
 test('@map does not rename a field whose name is a suffix of another field', async () => {
-    // Regression for #288: `id` must not pick up the @map value of `user_id`.
     const dmlModels: DMLModel[] = [
         {
             dbName: null,
@@ -166,13 +165,11 @@ test('map e2e', async () => {
     child_process.execSync(`rm -f ${folderName}/${fileName}`)
     child_process.execSync('prisma generate --schema ./prisma/mappings.prisma')
     const listFile = child_process.execSync(`ls -la ${folderName}/${fileName}`)
-    // did it generate a file
     expect(listFile.toString()).toContain(fileName)
 
     const svgAsString = child_process
         .execSync(`cat ${folderName}/${fileName}`)
         .toString()
-    // did it generate a file with the correct content
     expect(svgAsString).toContain('<svg')
 
     expect(svgAsString).toContain('users')
