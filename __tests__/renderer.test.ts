@@ -1,7 +1,7 @@
 import * as child_process from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import { renderDot } from '../src/renderers/graphviz'
 import type { DML } from '../types/dml'
 

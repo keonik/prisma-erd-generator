@@ -1,7 +1,7 @@
 import * as child_process from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { afterAll, beforeAll, expect, test } from 'vitest'
+import { afterAll, beforeAll, expect, test } from 'bun:test'
 
 const tmpDir = path.join(__dirname, 'tmp-mermaid-config')
 const outputFile = path.join(tmpDir, 'erd.svg')

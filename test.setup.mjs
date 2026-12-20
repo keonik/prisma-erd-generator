@@ -1,17 +1,17 @@
-import { vi } from 'vitest'
+import { vi } from 'bun:test'
 import child_process from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { prismaBinary, versionsUnderTest } from './vitest.global-setup.mjs'
+import { prismaBinary, versionsUnderTest } from './test.global-setup.mjs'
 
 const originalExecSync = child_process.execSync
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.')
-const tmpRoot = path.join(rootDir, 'tmp', 'vitest', `w${process.pid}`)
+const tmpRoot = path.join(rootDir, 'tmp', 'test', `w${process.pid}`)
 
-if (process.env.VITEST_DEBUG_SETUP) {
+if (process.env.TEST_DEBUG_SETUP) {
     // eslint-disable-next-line no-console
-    console.log('[vitest.setup] loaded')
+    console.log('[test.setup] loaded')
 }
 
 const defaultUrls = {
@@ -139,9 +139,9 @@ vi.mock('node:child_process', async () => {
         execSync: (cmd, options) => {
             const command = cmd.toString()
             if (command.includes('prisma generate')) {
-                if (process.env.VITEST_DEBUG_SETUP) {
+                if (process.env.TEST_DEBUG_SETUP) {
                     // eslint-disable-next-line no-console
-                    console.log('[vitest.setup] intercept', command)
+                    console.log('[test.setup] intercept', command)
                 }
                 return runPrismaGenerate(command, options)
             }

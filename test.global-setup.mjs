@@ -64,7 +64,7 @@ export default function installPrismaVersions() {
     }
 
     return () => {
-        fs.rmSync(path.join(rootDir, 'tmp', 'vitest'), {
+        fs.rmSync(path.join(rootDir, 'tmp', 'test'), {
             recursive: true,
             force: true,
         })

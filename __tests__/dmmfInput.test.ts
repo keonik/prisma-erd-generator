@@ -1,7 +1,7 @@
 import type { GeneratorOptions } from '@prisma/generator-helper'
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it, beforeEach, afterEach } from 'vitest'
+import { describe, expect, it, beforeEach, afterEach } from 'bun:test'
 import generate from '../src/generate'
 
 const tmpDir = path.join(__dirname, 'tmp-dmmf')
