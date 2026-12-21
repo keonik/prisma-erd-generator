@@ -21,6 +21,7 @@ Agent memory for this repo: short, interlinked pages that future sessions read b
 - [Install and platform failures](problem-install-and-platform.md): Chromium, Windows paths, package managers and silent failures, the largest issue cluster.
 - [Name mapping](problem-name-mapping.md): `@map`, `@@map` and unusual names producing wrong or invalid diagrams.
 - [Doc drift](problem-doc-drift.md): where the docs disagree with the code, found 2026-12-14.
+- [Dependency holds](problem-dependency-holds.md): fixes waiting on upstream, rechecked on each dependency security run.
 
 ## Conventions
 
