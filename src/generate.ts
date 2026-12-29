@@ -25,6 +25,9 @@ dotenv.config()
 const sanitizeComment = (comment: string) =>
     comment.replace(/"/g, "'").replace(/\s+/g, ' ').trim()
 
+const mermaidFieldName = (name: string) =>
+    name.startsWith('_') ? `\`${name}\`` : name
+
 function renderDml(dml: DML, options?: DMLRendererOptions) {
     const {
         tableOnly = false,
@@ -119,10 +122,7 @@ ${
                       notes.push(sanitizeComment(field.documentation))
                   }
 
-                  return `    ${field.type.trimStart()} ${field.name.replace(
-                      /^_/,
-                      'z_'
-                  )} ${notes.length ? `"${notes.join(' ')}"` : ''}`
+                  return `    ${field.type.trimStart()} ${mermaidFieldName(field.name)} ${notes.length ? `"${notes.join(' ')}"` : ''}`
               })
               .join('\n')
 }
@@ -208,9 +208,7 @@ ${
                 }
             } else if (field.kind === 'object') {
                 const otherSideCompositeType = dml.types.find(
-                    (model) =>
-                        model.name.replace(/^_/, 'z_').replace(/\s/g, '') ===
-                        field.type
+                    (model) => model.name.replace(/\s/g, '') === field.type
                 )
                 if (otherSideCompositeType) {
                     let thisSideMultiplicity = '||'
@@ -405,9 +403,7 @@ export const mapPrismaToDb = (dmlModels: DMLModel[]) => {
             ...model,
             fields: model.fields.map((field) => {
                 if (field.dbName) {
-                    field.name = field.dbName
-                        .replace(/^_/, 'z_')
-                        .replace(/\s/g, '')
+                    field.name = field.dbName.replace(/\s/g, '')
                 }
 
                 return field

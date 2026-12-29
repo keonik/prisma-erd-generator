@@ -20,4 +20,6 @@ test('mongodb.prisma', async () => {
     expect(svgAsString).toContain(
         `marker-start="url(#my-svg_er-zeroOrMoreStart)"`
     )
+    expect(svgAsString).toContain('>_id<')
+    expect(svgAsString).not.toContain('>z_id<')
 })
