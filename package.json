@@ -131,7 +131,7 @@
     "prisma": "^7.10.1",
     "puppeteer": "^25.17.0",
     "tslib": "^2.8.1",
-    "tsup": "^8.5.0",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3"
   },
   "dependencies": {
